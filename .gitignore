@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+data/
+*.log
+
+# Keep generated receipts and Phase 0 run artifacts out of the baseline unless explicitly added.
+phase0/output/
+phase0/*.json
+phase0/*.jsonl
+phase0/*.log
