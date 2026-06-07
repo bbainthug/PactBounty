@@ -193,4 +193,35 @@
 
 ### Test baseline: 278/278 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
 
-## Phase 3 — CAW Integration Boundary Baseline (next)
+## Phase 3 — CAW Integration Boundary Baseline ✅ COMPLETE
+
+### Completed Steps
+| Step | File | Status |
+|------|------|--------|
+| CAW boundary module | `src/pactbounty/caw/boundary.py` | ✅ |
+| CAW package init | `src/pactbounty/caw/__init__.py` | ✅ |
+| Boundary tests | `tests/test_caw_boundary.py` | ✅ 32/32 |
+
+### Three Operating Modes
+| Mode | Description |
+|------|-------------|
+| `REPLAY` | Load Phase 0 evidence JSON files (default, always offline) |
+| `STUB` | In-memory test fixtures (unit tests) |
+| `LIVE` | Read-only real CAW SDK (requires async context + API key) |
+
+### Evidence Types Covered
+- `WalletEvidence` — wallet_uuid, chain, balance, smoke_overall
+- `PactEvidence` — pact_id, approval_id, initial/final status
+- `TransferEvidence` — request_id, cobo_transaction_id, amount, sdk_call_status
+- `TrackingEvidence` — tracking_status, transaction_hash, explorer_url
+- `DenialEvidence` — negative_test_passed, denial_code, linked_tx_status
+- `PactRevokeEvidence` — revoke_status, post_revoke_pact_status
+
+### Security
+- API key never printed or saved in any output
+- `as_dict()` excludes `source` field, never includes raw key
+- `BoundaryError` on missing/incomplete evidence — no silent pass
+
+### Test baseline: 310/310 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
+
+## Phase 3 — Local Business Policy Baseline (next)
