@@ -44,4 +44,25 @@
 
 ### Test baseline: 48/48 passed — `.venv/bin/python -m pytest tests/ -v`
 
+## Phase 1 — Data Contracts & Local Persistence Baseline ✅ COMPLETE
+
+### Completed Steps
+| Step | File | Status |
+|------|------|--------|
+| Core data models (Pydantic) | `src/pactbounty/models.py` | ✅ |
+| File-based persistence | `src/pactbounty/store.py` | ✅ |
+| Model tests | `tests/test_models.py` | ✅ 25/25 |
+| Store tests | `tests/test_store.py` | ✅ 26/26 |
+
+### Data Contract Summary
+- `BountyTask` — amount as decimal string, required fields, status enum
+- `Submission` — version ≥ 1, per-task versioned files
+- `AcceptanceResult` / `PactSummary` / `PolicyCheckSummary` / `SettlementReceipt` / `AuditEvent`
+- `ALLOWED_TRANSITIONS` — enforced state machine (draft→open→in_review→accepted→settled)
+- `DataExistsError` — no silent overwrite
+- `InvalidStatusTransitionError` — no illegal transitions
+- Audit events: JSONL append-only
+
+### Test baseline: 99/99 passed — `.venv/bin/python -m pytest tests/ -v`
+
 ## Phase 2 — TBD
