@@ -1,13 +1,35 @@
+# ── secrets & local env ──────────────────────────────────────────────────────
 .env
+*.env.*
+!.env.example
+
+# ── Python artefacts ─────────────────────────────────────────────────────────
 .venv/
 __pycache__/
 *.py[cod]
+*.pyo
+*.pyd
+dist/
+build/
+*.egg-info/
+
+# ── test / tool caches ───────────────────────────────────────────────────────
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# ── macOS ────────────────────────────────────────────────────────────────────
 .DS_Store
+
+# ── generated output & logs ──────────────────────────────────────────────────
 data/
 *.log
+*.jsonl
 
-# Keep generated receipts and Phase 0 run artifacts out of the baseline unless explicitly added.
+# Phase 0 run artefacts — results/ subdirs are committed as evidence
+# but raw script output outside results/ is not
 phase0/output/
 phase0/*.json
 phase0/*.jsonl

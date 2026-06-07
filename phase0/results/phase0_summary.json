@@ -1,0 +1,650 @@
+{
+  "generated_at": "2026-06-07T09:38:07.199175+00:00",
+  "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349",
+  "chain_id": "SETH",
+  "token_id": "SETH",
+  "pact_id": "94981efb-5ab7-47e3-970b-a9177da3f534",
+  "evidence_files": {
+    "step1_smoke": {
+      "exists": true,
+      "path": "/Users/a123/Documents/aiweb3hackthon/PactBounty/phase0/results/read_only_smoke.json",
+      "overall": "PASS"
+    },
+    "step2_pact": {
+      "exists": true,
+      "path": "/Users/a123/Documents/aiweb3hackthon/PactBounty/phase0/results/pact_approval_check.json",
+      "final_status": "active",
+      "pact_id": "94981efb-5ab7-47e3-970b-a9177da3f534"
+    },
+    "step3_transfer": {
+      "exists": true,
+      "path": "/Users/a123/Documents/aiweb3hackthon/PactBounty/phase0/results/positive_policy_transfer.json",
+      "sdk_call_status": "ok",
+      "cobo_transaction_id": "2bfe5431-1145-4e44-bbbf-b6218df31aea"
+    },
+    "step4_tracking": {
+      "exists": true,
+      "path": "/Users/a123/Documents/aiweb3hackthon/PactBounty/phase0/results/transaction_tracking_positive.json",
+      "tracking_status": "confirmed",
+      "transaction_hash": "0xb684d10629d78b413c7eeeb79f1661dd9ab6504c1567a07e068bbdad08abf9fe",
+      "explorer_url": "https://sepolia.etherscan.io/tx/0xb684d10629d78b413c7eeeb79f1661dd9ab6504c1567a07e068bbdad08abf9fe"
+    },
+    "step5_denial": {
+      "exists": true,
+      "path": "/Users/a123/Documents/aiweb3hackthon/PactBounty/phase0/results/negative_policy_transfer.json",
+      "negative_test_passed": true,
+      "denial_code": "TRANSFER_LIMIT_EXCEEDED"
+    }
+  },
+  "pact_events": {
+    "status": "ok",
+    "count": 0,
+    "events": [],
+    "note": "0 events returned \u2014 agent key scope may not include pact event history. Audit logs confirm all operations."
+  },
+  "audit_logs": {
+    "status": "ok",
+    "count": 50,
+    "logs": [
+      {
+        "id": 567172,
+        "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+        "principal_type": "agent",
+        "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "resource_type": "wallet",
+        "resource_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "action": "user_transaction.read",
+        "result": "allowed",
+        "authz_details": {
+          "stage": "permission_check",
+          "pact_id": "ff3edc01-40f9-429e-85b9-0dbe70283e42",
+          "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+          "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+          "delegation_id": "498e643f-2372-4e92-91b6-ca523519ecc8",
+          "principal_type": "agent",
+          "required_permission": "can_view"
+        },
+        "request": {
+          "request_id": "pactbounty-phase0-negative-001",
+          "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349"
+        },
+        "error": null,
+        "created_at": "2026-06-07T09:27:44.754995Z"
+      },
+      {
+        "id": 567171,
+        "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+        "principal_type": "agent",
+        "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "resource_type": "wallet",
+        "resource_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "action": "transfer.denied",
+        "result": "denied",
+        "authz_details": {
+          "reason": "matched_pact_transfer_deny_if",
+          "policy_id": "ff5c2f6c-1f72-4295-9e36-1525bb09f97c"
+        },
+        "request": {
+          "amount": "0.002",
+          "chain_id": "SETH",
+          "dst_addr": "0x95484b476b20909a4cd7f1dd0e6d18fc888d1cd5",
+          "src_addr": "0x95484b476b20909a4cd7f1dd0e6d18fc888d1cd5",
+          "token_id": "SETH",
+          "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349"
+        },
+        "error": null,
+        "created_at": "2026-06-07T09:27:43.202074Z"
+      },
+      {
+        "id": 567170,
+        "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+        "principal_type": "agent",
+        "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "resource_type": "wallet",
+        "resource_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "action": "transfer.initiate",
+        "result": "allowed",
+        "authz_details": {
+          "stage": "permission_check",
+          "pact_id": "94981efb-5ab7-47e3-970b-a9177da3f534",
+          "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+          "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+          "delegation_id": "14183257-b329-494a-b2e9-c0730be39deb",
+          "principal_type": "agent",
+          "required_permission": "can_transfer"
+        },
+        "request": {
+          "amount": "0.002",
+          "chain_id": "SETH",
+          "dst_addr": "0x95484b476b20909a4cd7f1dd0e6d18fc888d1cd5",
+          "token_id": "SETH",
+          "request_id": "pactbounty-phase0-negative-001",
+          "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349"
+        },
+        "error": null,
+        "created_at": "2026-06-07T09:27:43.202074Z"
+      },
+      {
+        "id": 567169,
+        "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+        "principal_type": "agent",
+        "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "resource_type": "wallet",
+        "resource_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "action": "wallet.address.list",
+        "result": "allowed",
+        "authz_details": {
+          "stage": "permission_check",
+          "pact_id": "ff3edc01-40f9-429e-85b9-0dbe70283e42",
+          "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+          "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+          "delegation_id": "498e643f-2372-4e92-91b6-ca523519ecc8",
+          "principal_type": "agent",
+          "required_permission": "can_view"
+        },
+        "request": {
+          "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349"
+        },
+        "error": null,
+        "created_at": "2026-06-07T09:27:42.096060Z"
+      },
+      {
+        "id": 567166,
+        "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+        "principal_type": "agent",
+        "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "resource_type": "wallet",
+        "resource_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "action": "user_transaction.read",
+        "result": "allowed",
+        "authz_details": {
+          "stage": "permission_check",
+          "pact_id": "ff3edc01-40f9-429e-85b9-0dbe70283e42",
+          "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+          "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+          "delegation_id": "498e643f-2372-4e92-91b6-ca523519ecc8",
+          "principal_type": "agent",
+          "required_permission": "can_view"
+        },
+        "request": {
+          "request_id": "pactbounty-phase0-positive-001",
+          "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349"
+        },
+        "error": null,
+        "created_at": "2026-06-07T09:19:22.961187Z"
+      },
+      {
+        "id": 567165,
+        "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+        "principal_type": "agent",
+        "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "resource_type": "wallet",
+        "resource_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "action": "transfer.allowed",
+        "result": "allowed",
+        "authz_details": {},
+        "request": {
+          "amount": "0.001",
+          "chain_id": "SETH",
+          "dst_addr": "0x95484b476b20909a4cd7f1dd0e6d18fc888d1cd5",
+          "src_addr": "0x95484b476b20909a4cd7f1dd0e6d18fc888d1cd5",
+          "token_id": "SETH",
+          "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349"
+        },
+        "error": null,
+        "created_at": "2026-06-07T09:14:39.548487Z"
+      },
+      {
+        "id": 567164,
+        "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+        "principal_type": "agent",
+        "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "resource_type": "wallet",
+        "resource_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "action": "transfer.initiate",
+        "result": "allowed",
+        "authz_details": {
+          "stage": "permission_check",
+          "pact_id": "94981efb-5ab7-47e3-970b-a9177da3f534",
+          "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+          "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+          "delegation_id": "14183257-b329-494a-b2e9-c0730be39deb",
+          "principal_type": "agent",
+          "required_permission": "can_transfer"
+        },
+        "request": {
+          "amount": "0.001",
+          "chain_id": "SETH",
+          "dst_addr": "0x95484b476b20909a4cd7f1dd0e6d18fc888d1cd5",
+          "token_id": "SETH",
+          "request_id": "pactbounty-phase0-positive-001",
+          "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349"
+        },
+        "error": null,
+        "created_at": "2026-06-07T09:14:39.548487Z"
+      },
+      {
+        "id": 567163,
+        "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+        "principal_type": "agent",
+        "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "resource_type": "wallet",
+        "resource_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "action": "wallet.address.list",
+        "result": "allowed",
+        "authz_details": {
+          "stage": "permission_check",
+          "pact_id": "ff3edc01-40f9-429e-85b9-0dbe70283e42",
+          "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+          "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+          "delegation_id": "498e643f-2372-4e92-91b6-ca523519ecc8",
+          "principal_type": "agent",
+          "required_permission": "can_view"
+        },
+        "request": {
+          "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349"
+        },
+        "error": null,
+        "created_at": "2026-06-07T09:14:38.085416Z"
+      },
+      {
+        "id": 567101,
+        "principal_id": "df40ac2a-851c-420c-9d99-48ff80bfb564",
+        "principal_type": "human",
+        "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "resource_type": "wallet",
+        "resource_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "action": "wallet.address.list",
+        "result": "allowed",
+        "authz_details": {
+          "stage": "permission_check",
+          "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+          "principal_id": "df40ac2a-851c-420c-9d99-48ff80bfb564",
+          "principal_type": "human",
+          "required_permission": "can_view"
+        },
+        "request": {
+          "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349"
+        },
+        "error": null,
+        "created_at": "2026-06-07T09:00:15.128686Z"
+      },
+      {
+        "id": 567100,
+        "principal_id": "df40ac2a-851c-420c-9d99-48ff80bfb564",
+        "principal_type": "human",
+        "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "resource_type": "wallet",
+        "resource_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "action": "wallet.balances",
+        "result": "allowed",
+        "authz_details": {
+          "stage": "permission_check",
+          "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+          "principal_id": "df40ac2a-851c-420c-9d99-48ff80bfb564",
+          "principal_type": "human",
+          "required_permission": "can_view"
+        },
+        "request": {
+          "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349"
+        },
+        "error": null,
+        "created_at": "2026-06-07T09:00:15.128686Z"
+      },
+      {
+        "id": 567099,
+        "principal_id": "df40ac2a-851c-420c-9d99-48ff80bfb564",
+        "principal_type": "human",
+        "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "resource_type": "wallet",
+        "resource_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "action": "wallet.read",
+        "result": "allowed",
+        "authz_details": {
+          "stage": "permission_check",
+          "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+          "principal_id": "df40ac2a-851c-420c-9d99-48ff80bfb564",
+          "principal_type": "human",
+          "required_permission": "can_view"
+        },
+        "request": {
+          "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349"
+        },
+        "error": null,
+        "created_at": "2026-06-07T09:00:14.674043Z"
+      },
+      {
+        "id": 567098,
+        "principal_id": "df40ac2a-851c-420c-9d99-48ff80bfb564",
+        "principal_type": "human",
+        "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "resource_type": "wallet",
+        "resource_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "action": "wallet.balances",
+        "result": "allowed",
+        "authz_details": {
+          "stage": "permission_check",
+          "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+          "principal_id": "df40ac2a-851c-420c-9d99-48ff80bfb564",
+          "principal_type": "human",
+          "required_permission": "can_view"
+        },
+        "request": {
+          "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349"
+        },
+        "error": null,
+        "created_at": "2026-06-07T09:00:14.674043Z"
+      },
+      {
+        "id": 567097,
+        "principal_id": "df40ac2a-851c-420c-9d99-48ff80bfb564",
+        "principal_type": "human",
+        "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "resource_type": "wallet",
+        "resource_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "action": "user_transaction.list",
+        "result": "allowed",
+        "authz_details": {
+          "stage": "permission_check",
+          "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+          "principal_id": "df40ac2a-851c-420c-9d99-48ff80bfb564",
+          "principal_type": "human",
+          "required_permission": "can_view"
+        },
+        "request": {
+          "type": null,
+          "limit": 20,
+          "status": null,
+          "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349"
+        },
+        "error": null,
+        "created_at": "2026-06-07T09:00:14.674043Z"
+      },
+      {
+        "id": 567096,
+        "principal_id": "df40ac2a-851c-420c-9d99-48ff80bfb564",
+        "principal_type": "human",
+        "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "resource_type": "wallet",
+        "resource_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "action": "wallet.balances",
+        "result": "allowed",
+        "authz_details": {
+          "stage": "permission_check",
+          "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+          "principal_id": "df40ac2a-851c-420c-9d99-48ff80bfb564",
+          "principal_type": "human",
+          "required_permission": "can_view"
+        },
+        "request": {
+          "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349"
+        },
+        "error": null,
+        "created_at": "2026-06-07T09:00:08.745690Z"
+      },
+      {
+        "id": 567095,
+        "principal_id": "df40ac2a-851c-420c-9d99-48ff80bfb564",
+        "principal_type": "human",
+        "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "resource_type": "wallet",
+        "resource_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "action": "user_transaction.list",
+        "result": "allowed",
+        "authz_details": {
+          "stage": "permission_check",
+          "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+          "principal_id": "df40ac2a-851c-420c-9d99-48ff80bfb564",
+          "principal_type": "human",
+          "required_permission": "can_view"
+        },
+        "request": {
+          "type": null,
+          "limit": 20,
+          "status": null,
+          "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349"
+        },
+        "error": null,
+        "created_at": "2026-06-07T09:00:08.745690Z"
+      },
+      {
+        "id": 567094,
+        "principal_id": "df40ac2a-851c-420c-9d99-48ff80bfb564",
+        "principal_type": "human",
+        "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "resource_type": "wallet",
+        "resource_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "action": "wallet.read",
+        "result": "allowed",
+        "authz_details": {
+          "stage": "permission_check",
+          "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+          "principal_id": "df40ac2a-851c-420c-9d99-48ff80bfb564",
+          "principal_type": "human",
+          "required_permission": "can_view"
+        },
+        "request": {
+          "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349"
+        },
+        "error": null,
+        "created_at": "2026-06-07T09:00:08.745690Z"
+      },
+      {
+        "id": 567093,
+        "principal_id": "df40ac2a-851c-420c-9d99-48ff80bfb564",
+        "principal_type": "human",
+        "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "resource_type": "wallet",
+        "resource_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "action": "wallet.balances",
+        "result": "allowed",
+        "authz_details": {
+          "stage": "permission_check",
+          "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+          "principal_id": "df40ac2a-851c-420c-9d99-48ff80bfb564",
+          "principal_type": "human",
+          "required_permission": "can_view"
+        },
+        "request": {
+          "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349"
+        },
+        "error": null,
+        "created_at": "2026-06-07T09:00:08.663592Z"
+      },
+      {
+        "id": 567092,
+        "principal_id": "df40ac2a-851c-420c-9d99-48ff80bfb564",
+        "principal_type": "human",
+        "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "resource_type": "wallet",
+        "resource_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "action": "wallet.address.list",
+        "result": "allowed",
+        "authz_details": {
+          "stage": "permission_check",
+          "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+          "principal_id": "df40ac2a-851c-420c-9d99-48ff80bfb564",
+          "principal_type": "human",
+          "required_permission": "can_view"
+        },
+        "request": {
+          "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349"
+        },
+        "error": null,
+        "created_at": "2026-06-07T09:00:08.663592Z"
+      },
+      {
+        "id": 566932,
+        "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+        "principal_type": "agent",
+        "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "resource_type": "wallet",
+        "resource_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "action": "wallet.address.list",
+        "result": "allowed",
+        "authz_details": {
+          "stage": "permission_check",
+          "pact_id": "ff3edc01-40f9-429e-85b9-0dbe70283e42",
+          "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+          "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+          "delegation_id": "498e643f-2372-4e92-91b6-ca523519ecc8",
+          "principal_type": "agent",
+          "required_permission": "can_view"
+        },
+        "request": {
+          "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349"
+        },
+        "error": null,
+        "created_at": "2026-06-07T08:31:07.072173Z"
+      },
+      {
+        "id": 566931,
+        "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+        "principal_type": "agent",
+        "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "resource_type": "wallet",
+        "resource_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "action": "wallet.balances",
+        "result": "allowed",
+        "authz_details": {
+          "stage": "permission_check",
+          "pact_id": "ff3edc01-40f9-429e-85b9-0dbe70283e42",
+          "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+          "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+          "delegation_id": "498e643f-2372-4e92-91b6-ca523519ecc8",
+          "principal_type": "agent",
+          "required_permission": "can_view"
+        },
+        "request": {
+          "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349"
+        },
+        "error": null,
+        "created_at": "2026-06-07T08:31:06.344328Z"
+      }
+    ],
+    "phase0_relevant_count": 4,
+    "phase0_relevant_logs": [
+      {
+        "id": 567172,
+        "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+        "principal_type": "agent",
+        "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "resource_type": "wallet",
+        "resource_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "action": "user_transaction.read",
+        "result": "allowed",
+        "authz_details": {
+          "stage": "permission_check",
+          "pact_id": "ff3edc01-40f9-429e-85b9-0dbe70283e42",
+          "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+          "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+          "delegation_id": "498e643f-2372-4e92-91b6-ca523519ecc8",
+          "principal_type": "agent",
+          "required_permission": "can_view"
+        },
+        "request": {
+          "request_id": "pactbounty-phase0-negative-001",
+          "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349"
+        },
+        "error": null,
+        "created_at": "2026-06-07T09:27:44.754995Z"
+      },
+      {
+        "id": 567170,
+        "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+        "principal_type": "agent",
+        "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "resource_type": "wallet",
+        "resource_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "action": "transfer.initiate",
+        "result": "allowed",
+        "authz_details": {
+          "stage": "permission_check",
+          "pact_id": "94981efb-5ab7-47e3-970b-a9177da3f534",
+          "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+          "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+          "delegation_id": "14183257-b329-494a-b2e9-c0730be39deb",
+          "principal_type": "agent",
+          "required_permission": "can_transfer"
+        },
+        "request": {
+          "amount": "0.002",
+          "chain_id": "SETH",
+          "dst_addr": "0x95484b476b20909a4cd7f1dd0e6d18fc888d1cd5",
+          "token_id": "SETH",
+          "request_id": "pactbounty-phase0-negative-001",
+          "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349"
+        },
+        "error": null,
+        "created_at": "2026-06-07T09:27:43.202074Z"
+      },
+      {
+        "id": 567166,
+        "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+        "principal_type": "agent",
+        "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "resource_type": "wallet",
+        "resource_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "action": "user_transaction.read",
+        "result": "allowed",
+        "authz_details": {
+          "stage": "permission_check",
+          "pact_id": "ff3edc01-40f9-429e-85b9-0dbe70283e42",
+          "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+          "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+          "delegation_id": "498e643f-2372-4e92-91b6-ca523519ecc8",
+          "principal_type": "agent",
+          "required_permission": "can_view"
+        },
+        "request": {
+          "request_id": "pactbounty-phase0-positive-001",
+          "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349"
+        },
+        "error": null,
+        "created_at": "2026-06-07T09:19:22.961187Z"
+      },
+      {
+        "id": 567164,
+        "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+        "principal_type": "agent",
+        "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "resource_type": "wallet",
+        "resource_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+        "action": "transfer.initiate",
+        "result": "allowed",
+        "authz_details": {
+          "stage": "permission_check",
+          "pact_id": "94981efb-5ab7-47e3-970b-a9177da3f534",
+          "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+          "principal_id": "1f7e96c9-9059-4cd2-baad-38928c127420",
+          "delegation_id": "14183257-b329-494a-b2e9-c0730be39deb",
+          "principal_type": "agent",
+          "required_permission": "can_transfer"
+        },
+        "request": {
+          "amount": "0.001",
+          "chain_id": "SETH",
+          "dst_addr": "0x95484b476b20909a4cd7f1dd0e6d18fc888d1cd5",
+          "token_id": "SETH",
+          "request_id": "pactbounty-phase0-positive-001",
+          "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349"
+        },
+        "error": null,
+        "created_at": "2026-06-07T09:14:39.548487Z"
+      }
+    ]
+  },
+  "pact_revoke": {
+    "status": "requires_owner",
+    "note": "revoke_pact returns 404 for agent key \u2014 only human owner can revoke via Cobo App. This is expected CAW security behaviour.",
+    "post_revoke_status": "active (pending owner revoke)",
+    "revoke_method": "manual via Cobo mobile app \u2014 find pact 'Phase0-ApprovalCheck' and tap Revoke"
+  },
+  "phase0_conclusion": "PASS",
+  "phase0_notes": [
+    "All 5 steps verified on SETH (Sepolia testnet)",
+    "revoke_pact requires human owner via Cobo App \u2014 agent key returns 404 by design",
+    "Pact 'Phase0-ApprovalCheck' remains active until owner manually revokes in Cobo App",
+    "Audit logs confirm 50 entries including Phase 0 positive and negative test operations"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "test_type": "negative_policy",
+  "pact_id": "94981efb-5ab7-47e3-970b-a9177da3f534",
+  "request_id": "pactbounty-phase0-negative-001",
+  "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349",
+  "chain_id": "SETH",
+  "token_id": "SETH",
+  "amount_attempted": "0.002",
+  "policy_deny_limit": "0.001",
+  "dst_addr": "0x95484b476b20909a4cd7f1dd0e6d18fc888d1cd5",
+  "checked_at": "2026-06-07T09:27:41.230029+00:00",
+  "denial_confirmed": true,
+  "denial_source": "PolicyDeniedError",
+  "denial_code": "TRANSFER_LIMIT_EXCEEDED",
+  "denial_reason": "matched_pact_transfer_deny_if",
+  "denial_details": {
+    "reason": "matched_pact_transfer_deny_if",
+    "chain_id": "SETH",
+    "token_id": "SETH",
+    "dst_addr": "0x95484b476b20909a4cd7f1dd0e6d18fc888d1cd5",
+    "tier": "pact",
+    "policy_type": "transfer",
+    "policy_id": "ff5c2f6c-1f72-4295-9e36-1525bb09f97c"
+  },
+  "denial_suggestion": "Operation denied by the pact's policy (policy_id: ff5c2f6c-1f72-4295-9e36-1525bb09f97c). Review the policy and adjust the transfer amount to fit it.",
+  "error_type": "PolicyDeniedError",
+  "http_status": 403,
+  "no_successful_transfer": true,
+  "tracking_status": "denied_by_policy",
+  "negative_test_passed": true,
+  "raw_error_sanitized": {
+    "code": "TRANSFER_LIMIT_EXCEEDED",
+    "reason": "matched_pact_transfer_deny_if",
+    "suggestion": "Operation denied by the pact's policy (policy_id: ff5c2f6c-1f72-4295-9e36-1525bb09f97c). Review the policy and adjust the transfer amount to fit it."
+  },
+  "linked_tx_status": "Rejected",
+  "linked_tx_hash": null
+}

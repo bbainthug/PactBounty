@@ -1,0 +1,23 @@
+{
+  "pact_id": "94981efb-5ab7-47e3-970b-a9177da3f534",
+  "request_id": "pactbounty-phase0-positive-001",
+  "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349",
+  "chain_id": "SETH",
+  "token_id": "SETH",
+  "amount": "0.001",
+  "dst_addr": "0x95484b476b20909a4cd7f1dd0e6d18fc888d1cd5",
+  "sdk_call_status": "ok",
+  "cobo_transaction_id": "2bfe5431-1145-4e44-bbbf-b6218df31aea",
+  "transaction_hash": null,
+  "error": null,
+  "raw_result_sanitized": {
+    "id": "2bfe5431-1145-4e44-bbbf-b6218df31aea",
+    "idempotent": false,
+    "request_id": "pactbounty-phase0-positive-001",
+    "pending_operation_id": null,
+    "approval_id": null,
+    "transaction_hash": null,
+    "status": 400,
+    "status_display": "Processing"
+  }
+}

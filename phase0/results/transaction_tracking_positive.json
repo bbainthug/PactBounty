@@ -1,0 +1,227 @@
+{
+  "request_id": "pactbounty-phase0-positive-001",
+  "cobo_transaction_id": "2bfe5431-1145-4e44-bbbf-b6218df31aea",
+  "wallet_uuid": "24050370-522e-497b-9ef1-8dc72ebf3349",
+  "chain_id": "SETH",
+  "token_id": "SETH",
+  "amount": "0.001",
+  "current_status": 900,
+  "status_display": "Success",
+  "transaction_hash": "0xb684d10629d78b413c7eeeb79f1661dd9ab6504c1567a07e068bbdad08abf9fe",
+  "explorer_url": "https://sepolia.etherscan.io/tx/0xb684d10629d78b413c7eeeb79f1661dd9ab6504c1567a07e068bbdad08abf9fe",
+  "block_number": null,
+  "checked_at": "2026-06-07T09:19:21.204599+00:00",
+  "polling_attempts": 1,
+  "tracking_status": "confirmed",
+  "raw_result_sanitized": {
+    "id": "2bfe5431-1145-4e44-bbbf-b6218df31aea",
+    "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+    "pact_id": "94981efb-5ab7-47e3-970b-a9177da3f534",
+    "type": "transfer",
+    "request_type": "transfer",
+    "chain_id": "SETH",
+    "token_id": "SETH",
+    "src_address": "0x95484b476b20909a4cd7f1dd0e6d18fc888d1cd5",
+    "dst_address": "0x95484b476b20909a4cd7f1dd0e6d18fc888d1cd5",
+    "amount": "0.001",
+    "status": 900,
+    "status_display": "Success",
+    "sub_status": "completed",
+    "transaction_hash": "0xb684d10629d78b413c7eeeb79f1661dd9ab6504c1567a07e068bbdad08abf9fe",
+    "request_id": "pactbounty-phase0-positive-001",
+    "description": "PactBounty Phase 0 positive policy transfer",
+    "fee": {
+      "fee_type": "EVM_EIP_1559",
+      "token_id": "SETH",
+      "gas_limit": "21000",
+      "max_fee_per_gas": "11889143362",
+      "estimated_fee_used": "0.000249672010602",
+      "max_priority_fee_per_gas": "2000000"
+    },
+    "cobo_transaction_id": null,
+    "data": {
+      "sub_type": null,
+      "contract_addr": null,
+      "value": null,
+      "calldata": null,
+      "instructions": null,
+      "fee": {
+        "fee_type": "EVM_EIP_1559",
+        "token_id": "SETH",
+        "gas_limit": "21000",
+        "max_fee_per_gas": "11889143362",
+        "estimated_fee_used": "0.000249672010602",
+        "max_priority_fee_per_gas": "2000000"
+      },
+      "cobo_transaction_id": null,
+      "failed_reason": null,
+      "description": "PactBounty Phase 0 positive policy transfer",
+      "signature": null,
+      "destination_type": null,
+      "eip712_typed_data": null,
+      "payment_required_raw": null,
+      "payment_signature_raw": null,
+      "siwx_header_value": null,
+      "mpp_authorization_header": null,
+      "pact_id": null
+    },
+    "created_at": "2026-06-07T09:14:38.098539Z",
+    "updated_at": "2026-06-07T09:15:03.896116Z",
+    "ext_transactions": [
+      {
+        "id": "989dea52-e98b-4df1-8aaf-ebba3153d70e",
+        "user_transaction_uuid": "2bfe5431-1145-4e44-bbbf-b6218df31aea",
+        "operation_type": "transfer",
+        "stage": "original",
+        "provider": "caw",
+        "external_id": "ca1b6301-ccf9-5f19-978c-1786728947e4",
+        "caw_request_id": "ca1b6301-ccf9-5f19-978c-1786728947e4",
+        "status": "Completed",
+        "transaction_hash": "0xb684d10629d78b413c7eeeb79f1661dd9ab6504c1567a07e068bbdad08abf9fe",
+        "data": {
+          "fee": {
+            "fee_type": "EVM_EIP_1559",
+            "token_id": "SETH",
+            "gas_limit": "21000",
+            "max_fee_per_gas": "11889143362",
+            "estimated_fee_used": "0.000249672010602",
+            "max_priority_fee_per_gas": "2000000"
+          },
+          "to_sign": [
+            {
+              "payload": "0xb492c976bd3ff0976d9cd7995f1fed26fab08aa38e58b0eb0c906b82ec90c33c",
+              "metadata": {
+                "chain_id": "SETH",
+                "evm_chain_id": "11155111",
+                "transaction_type": "2"
+              },
+              "payload_hash": "0xb492c976bd3ff0976d9cd7995f1fed26fab08aa38e58b0eb0c906b82ec90c33c",
+              "signer_address": "0x95484B476b20909a4CD7F1Dd0e6d18Fc888d1Cd5",
+              "signing_scheme": "evm_transaction_hash",
+              "derivation_path": null
+            }
+          ],
+          "signed_tx": {
+            "raw_tx": "0x02f87483aa36a780831e84808502c4a5ee428252089495484b476b20909a4cd7f1dd0e6d18fc888d1cd587038d7ea4c6800080c080a082225a905897e2292fecb607d6a6982d0fed34f13e471c23a19a747c45002bcda025522b2f32e92e49a089122784aaed9f83c9fd1722d2fc08c5b7f2d0433d13ea",
+            "tx_hash": "0xb684d10629d78b413c7eeeb79f1661dd9ab6504c1567a07e068bbdad08abf9fe",
+            "chain_id": "SETH",
+            "metadata": {
+              "signer_address": "0x95484B476b20909a4CD7F1Dd0e6d18Fc888d1Cd5",
+              "unsigned_tx_hash": "0xb492c976bd3ff0976d9cd7995f1fed26fab08aa38e58b0eb0c906b82ec90c33c"
+            },
+            "request_id": "989dea52-e98b-4df1-8aaf-ebba3153d70e",
+            "adapter_name": "evm",
+            "operation_type": "transfer"
+          },
+          "signatures": [
+            {
+              "metadata": {
+                "chain_id": "SETH",
+                "evm_chain_id": "11155111",
+                "tss_request_id": "ca1b6301-ccf9-5f19-978c-1786728947e4",
+                "transaction_type": "2"
+              },
+              "signature": "0x82225a905897e2292fecb607d6a6982d0fed34f13e471c23a19a747c45002bcd25522b2f32e92e49a089122784aaed9f83c9fd1722d2fc08c5b7f2d0433d13ea1b",
+              "public_key": null,
+              "payload_hash": "0xb492c976bd3ff0976d9cd7995f1fed26fab08aa38e58b0eb0c906b82ec90c33c",
+              "signer_address": "0x95484B476b20909a4CD7F1Dd0e6d18Fc888d1Cd5",
+              "signing_scheme": "evm_transaction_hash"
+            }
+          ],
+          "tss_result": {
+            "code": 0,
+            "tags": {
+              "caw": "tss"
+            },
+            "status": 190,
+            "task_id": "ca1b6301-ccf9-5f19-978c-1786728947e4",
+            "biz_task_id": "ca1b6301-ccf9-5f19-978c-1786728947e4",
+            "request_list": [
+              {
+                "data": "{\"info\":{\"signatureList\":[\"0x82225a905897e2292fecb607d6a6982d0fed34f13e471c23a19a747c45002bcd25522b2f32e92e49a089122784aaed9f83c9fd1722d2fc08c5b7f2d0433d13ea\"],\"signatureRecoveryList\":[\"0x00\"],\"rawRequest\":{\"requestID\":\"ca1b6301-ccf9-5f19-978c-1786728947e4:1\",\"groupID\":\"SLKVcxPyOzxCmNNGKdxv\",\"meta\":\"{\\\"cobo\\\":\\\"{}\\\",\\\"customer\\\":\\\"{\\\\\\\"external_transaction_id\\\\\\\":2422,\\\\\\\"external_transaction_uuid\\\\\\\":\\\\\\\"989dea52-e98b-4df1-8aaf-ebba3153d70e\\\\\\\",\\\\\\\"user_transaction_id\\\\\\\":2949,\\\\\\\"operation_type\\\\\\\":\\\\\\\"transfer\\\\\\\",\\\\\\\"stage\\\\\\\":\\\\\\\"original\\\\\\\",\\\\\\\"provider\\\\\\\":\\\\\\\"caw\\\\\\\",\\\\\\\"caw_request_id\\\\\\\":\\\\\\\"ca1b6301-ccf9-5f19-978c-1786728947e4\\\\\\\"}\\\",\\\"waas2\\\":{\\\"signer_key_share_holder_group\\\":{\\\"key_share_holder_group_id\\\":\\\"8f558c7b-9e28-4b21-8e72-a49e65739b23\\\",\\\"type\\\":\\\"SigningGroup\\\",\\\"tss_key_share_groups\\\":[{\\\"tss_key_share_group_id\\\":\\\"SLKVcxPyOzxCmNNGKdxv\\\",\\\"curve\\\":\\\"SECP256K1\\\",\\\"root_pubkey\\\":\\\"xpub661MyMwAqRbcFf3AmMF8yjFwJHwSFEGS45AM5U6tDZcaEPnD4rxuVsvEMCJX5yExm2aPHuF8mbTeS6MyoGBngtX2S5VJVqAgJiiz7YeJ4iD\\\"},{\\\"tss_key_share_group_id\\\":\\\"OeVVIlaJwWAPKMsxImIV\\\",\\\"curve\\\":\\\"ED25519\\\",\\\"root_pubkey\\\":\\\"cpubGCmTMqXYTnzkaoPdz86BRR9ALAkc8zXbu18k3CaBgfYHxteYyjjf69a5UxGtPrAFpC6TQU7AvFuzPEfxSa3uXWAXoTkkiZhrUPEdeZ8Cm4Z\\\"}],\\\"key_share_holders\\\":[{\\\"type\\\":\\\"Cobo\\\",\\\"tss_node_id\\\":\\\"coboygsRpa1DZ4v4WN7EjCsD3reA8Xq1F5X56uX2XMgj5XVrj\\\",\\\"signer\\\":true},{\\\"type\\\":\\\"API\\\",\\\"tss_node_id\\\":\\\"cobooKybQ4NKAszRYpivUqEkAWjU4w7nWKvxEkE7oFRof5rTB\\\",\\\"signer\\\":true}],\\\"participants\\\":2,\\\"threshold\\\":2,\\\"status\\\":\\\"Valid\\\"},\\\"transaction\\\":{\\\"transaction_id\\\":\\\"2bfe5431-1145-4e44-bbbf-b6218df31aea\\\",\\\"request_id\\\":\\\"pactbounty-phase0-positive-001\\\",\\\"wallet_id\\\":\\\"24050370-522e-497b-9ef1-8dc72ebf3349\\\",\\\"type\\\":\\\"Withdrawal\\\",\\\"status\\\":\\\"PendingSignature\\\",\\\"chain_id\\\":\\\"SETH\\\",\\\"token_id\\\":\\\"SETH\\\",\\\"source\\\":{\\\"source_type\\\":\\\"User-Controlled\\\",\\\"wallet_id\\\":\\\"24050370-522e-497b-9ef1-8dc72ebf3349\\\",\\\"address\\\":\\\"0x95484b476b20909a4cd7f1dd0e6d18fc888d1cd5\\\"},\\\"destination\\\":{\\\"destination_type\\\":\\\"Address\\\",\\\"account_output\\\":{\\\"address\\\":\\\"0x95484b476b20909a4cd7f1dd0e6d18fc888d1cd5\\\",\\\"amount\\\":\\\"0.001000000000000000\\\"}},\\\"fee\\\":{\\\"max_fee_per_gas\\\":\\\"11889143362\\\",\\\"max_priority_fee_per_gas\\\":\\\"2000000\\\",\\\"gas_limit\\\":\\\"21000\\\",\\\"fee_type\\\":\\\"EVM_EIP_1559\\\",\\\"token_id\\\":\\\"SETH\\\",\\\"estimated_fee_used\\\":\\\"0.000249672010602\\\"},\\\"initiator\\\":\\\"1f7e96c9-9059-4cd2-baad-38928c127420\\\",\\\"initiator_type\\\":\\\"API\\\",\\\"created_timestamp\\\":1780823678098,\\\"updated_timestamp\\\":1780823678560}}}\",\"UsedNodeList\":[\"coboygsRpa1DZ4v4WN7EjCsD3reA8Xq1F5X56uX2XMgj5XVrj\",\"cobooKybQ4NKAszRYpivUqEkAWjU4w7nWKvxEkE7oFRof5rTB\"],\"bip32PathList\":[\"m/44/60/0/0/0\"],\"rawMsgHashList\":[\"0xb492c976bd3ff0976d9cd7995f1fed26fab08aa38e58b0eb0c906b82ec90c33c\"],\"tweakList\":[\"AA==\"],\"SignatureType\":1,\"bizTaskID\":\"ca1b6301-ccf9-5f19-978c-1786728947e4\"}},\"riskControlInfo\":{\"cobooKybQ4NKAszRYpivUqEkAWjU4w7nWKvxEkE7oFRof5rTB\":\"APPROVE\",\"coboygsRpa1DZ4v4WN7EjCsD3reA8Xq1F5X56uX2XMgj5XVrj\":\"APPROVE\"}}",
+                "status": 190,
+                "request_id": "ca1b6301-ccf9-5f19-978c-1786728947e4:1"
+              }
+            ]
+          },
+          "prepared_tx": {
+            "fee": {
+              "fee_type": "EVM_EIP_1559",
+              "fee_used": null,
+              "gas_used": null,
+              "token_id": "SETH",
+              "gas_limit": "21000",
+              "max_fee_per_gas": "11889143362",
+              "estimated_fee_used": "0.000249672010602",
+              "effective_gas_price": null,
+              "estimated_reserved_fee": null,
+              "max_priority_fee_per_gas": "2000000"
+            },
+            "chain_id": "SETH",
+            "metadata": {
+              "amount": "1000000000000000",
+              "fee_type": "EVM_EIP_1559",
+              "token_id": "SETH",
+              "source_address": "0x95484B476b20909a4CD7F1Dd0e6d18Fc888d1Cd5",
+              "unsigned_tx_hash": "0xb492c976bd3ff0976d9cd7995f1fed26fab08aa38e58b0eb0c906b82ec90c33c",
+              "destination_address": "0x95484B476b20909a4CD7F1Dd0e6d18Fc888d1Cd5",
+              "token_contract_address": null
+            },
+            "request_id": "989dea52-e98b-4df1-8aaf-ebba3153d70e",
+            "unsigned_tx": {
+              "to": "0x95484B476b20909a4CD7F1Dd0e6d18Fc888d1Cd5",
+              "gas": 21000,
+              "data": "0x",
+              "type": 2,
+              "nonce": 0,
+              "value": 1000000000000000,
+              "chainId": 11155111,
+              "accessList": [],
+              "maxFeePerGas": 11889143362,
+              "maxPriorityFeePerGas": 2000000
+            },
+            "adapter_name": "evm",
+            "operation_type": "transfer",
+            "raw_unsigned_tx": null
+          },
+          "tracker_result": {
+            "chain_tx": {
+              "status": "success",
+              "tx_hash": "0xb684d10629d78b413c7eeeb79f1661dd9ab6504c1567a07e068bbdad08abf9fe",
+              "chain_id": "SETH",
+              "metadata": {
+                "to": "0x95484B476b20909a4CD7F1Dd0e6d18Fc888d1Cd5",
+                "from": "0x95484B476b20909a4CD7F1Dd0e6d18Fc888d1Cd5",
+                "nonce": 0,
+                "value": 1000000000000000,
+                "gas_used": 21000,
+                "effective_gas_price": 6036899958
+              },
+              "is_success": true,
+              "block_number": 11007701,
+              "confirmations": 1
+            },
+            "chain_status": "success",
+            "ut_sub_status": "completed"
+          },
+          "tss_request_id": "ca1b6301-ccf9-5f19-978c-1786728947e4",
+          "broadcast_result": {
+            "tx_hash": "0xb684d10629d78b413c7eeeb79f1661dd9ab6504c1567a07e068bbdad08abf9fe",
+            "raw_response": {
+              "tx_hash": "0xb684d10629d78b413c7eeeb79f1661dd9ab6504c1567a07e068bbdad08abf9fe"
+            },
+            "provider_status": "broadcasting"
+          },
+          "tss_relay_response": {
+            "code": 0,
+            "request_ids": [
+              "ca1b6301-ccf9-5f19-978c-1786728947e4:1"
+            ]
+          }
+        },
+        "created_at": "2026-06-07T09:14:38.098539Z",
+        "updated_at": "2026-06-07T09:15:03.896116Z"
+      }
+    ]
+  }
+}
