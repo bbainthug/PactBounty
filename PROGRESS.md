@@ -224,4 +224,34 @@
 
 ### Test baseline: 310/310 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
 
-## Phase 3 — Local Business Policy Baseline (next)
+## Phase 3 — Fund-Side Local Baseline Closure ✅ COMPLETE
+
+### Task 1: Local Business Policy Baseline ✅
+| Step | File | Tests |
+|------|------|-------|
+| Policy engine | `src/pactbounty/policy.py` | 24/24 |
+
+**8 checks:** acceptance_passed · human_confirmed · not_already_settled ·
+amount_consistent · recipient_consistent · chain_token_consistent ·
+caw_boundary_available · no_denial_risk
+
+### Task 2: Settlement Idempotency Baseline ✅
+| Step | File | Tests |
+|------|------|-------|
+| Settlement registry | `src/pactbounty/settlement.py` | 20/20 |
+
+**Key rules:** DuplicateSettlementError on 2nd intent · SettlementBlockedError on confirmed re-settle ·
+pending recovery · failed → manual_review · audit events on every state change
+
+### Task 3: Fund-Side Replay Verification ✅
+| Step | File | Tests |
+|------|------|-------|
+| Replay engine | `src/pactbounty/replay.py` | 22/22 |
+
+**7 checks:** wallet_smoke · pact_active · transfer_ok · tracking_confirmed ·
+denial_recorded · revoke_recorded · local_consistency
+**authorization_mode = CAW_PACT** when Phase 0 pact was active
+
+### Test baseline: 376/376 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
+
+## Phase 4 — Task Flow Orchestration Baseline (next)
