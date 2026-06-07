@@ -168,4 +168,29 @@
 
 ### Test baseline: 250/250 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
 
-## Phase 2 — Comprehensive Acceptance Report Baseline (next)
+## Phase 2 — Comprehensive Acceptance Report Baseline ✅ COMPLETE
+
+### Completed Steps
+| Step | File | Status |
+|------|------|--------|
+| Comprehensive report engine | `src/pactbounty/acceptance/report.py` | ✅ |
+| demo_v2 word count fix | `samples/reports/demo_v2_report.md` | ✅ 865 words |
+| Report tests | `tests/test_report.py` | ✅ 28/28 |
+
+### Report Components
+- Deterministic result (all 6 hard rules)
+- Semantic result (6 dimensions, injectable mock)
+- Feedback (per-failure actionable suggestions)
+- Version diff (added/removed/changed sections, fixed/remaining issues)
+- `as_text()` human-readable for Demo/README
+- `summary()` JSON-serialisable dict
+- Disclaimer: no payment promise, no final-arbiter claim
+
+### Demo Chain Verified
+- v1 (154 words, factual errors) → det FAIL + sem FAIL → feedback generated
+- v2 (865 words, corrected) → det PASS + sem PASS (mock) → no feedback needed
+- diff: word_count_delta +711, fixed_issues include mechanism/factual_conflicts
+
+### Test baseline: 278/278 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
+
+## Phase 3 — CAW Integration Boundary Baseline (next)

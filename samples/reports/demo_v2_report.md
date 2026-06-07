@@ -62,6 +62,24 @@ Current restaking APYs include AVS token incentive subsidies that will diminish 
 Real yields will depend on genuine AVS fee revenue. The economic sustainability of current
 yield levels at scale is unproven.
 
+### Smart Contract and Governance Risk
+
+All three protocols rely on complex, upgradeable smart contracts managed by multisig
+governance during their early phases. EigenLayer has been audited by Trail of Bits and
+Sigma Prime, but audit coverage does not eliminate zero-day vulnerabilities. Admin keys
+and timelocks retain the authority to modify slashing parameters, upgrade contracts, or
+pause withdrawals. A compromised governance key could have systemic consequences for all
+restakers delegated through affected contracts. Decentralised on-chain governance is a
+stated long-term goal but remains aspirational for all three protocols as of mid-2024.
+
+### Bridge Risk (Karak)
+
+Karak's multi-chain design requires assets restaked on Arbitrum or BNB Chain to transit
+cross-chain bridges. Bridge security depends on the specific bridge implementation and its
+trust assumptions. A bridge exploit affecting assets in transit could result in losses that
+are not covered by the restaking protocol's own slashing protections, introducing a distinct
+risk vector not present in Ethereum-native restaking designs such as EigenLayer or Symbiotic.
+
 ## Market State and Trajectory
 
 EigenLayer reached over $10 billion in TVL within two years of mainnet launch. Symbiotic and
@@ -69,6 +87,17 @@ Karak have attracted meaningful TVL as credible alternatives. The AVS ecosystem 
 as of mid-2024, most economic security is still subsidised rather than earned from real
 service fees. The coming 12–24 months will test whether AVS fee revenue can sustain current
 yield levels as incentive subsidies taper.
+
+Liquid restaking protocols built on top of EigenLayer — including Renzo, EtherFi, and Kelp —
+have collectively accumulated billions in TVL by offering tokenised exposure to restaking
+yields. Their growth reflects strong retail demand for composable yield products, but also
+concentrates systemic risk: a large-scale LRT depeg event would simultaneously affect all
+DeFi protocols that hold these tokens as collateral. Institutional participation has been
+more measured, with participants waiting for a track record of live slashing events and
+regulatory clarity on whether restaking rewards qualify as securities income in major
+jurisdictions. The next major market catalyst is likely the first significant AVS slashing
+event, which will test the veto committee mechanism and establish precedent for how losses
+are socialised across delegated operators and their stakers.
 
 ## Conclusion
 
