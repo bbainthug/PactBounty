@@ -147,4 +147,25 @@
 
 ### Test baseline: 215/215 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
 
-## Phase 2 — v1/v2 Version Diff Baseline (next)
+## Phase 2 — v1/v2 Version Diff Baseline ✅ COMPLETE
+
+### Completed Steps
+| Step | File | Status |
+|------|------|--------|
+| Diff engine | `src/pactbounty/acceptance/diff.py` | ✅ |
+| Demo v1 sample | `samples/reports/demo_v1_report.md` | ✅ |
+| Demo v2 sample | `samples/reports/demo_v2_report.md` | ✅ |
+| Diff tests | `tests/test_diff.py` | ✅ 35/35 |
+
+### Capabilities
+- Section detection via markdown headings
+- Jaccard similarity for change significance (threshold 0.8)
+- Added / removed / changed / unchanged section classification
+- Fixed / remaining / new-regression issue tracking (from det+sem results)
+- `unchanged` flag for no-op submissions
+- `summary_text()` human-readable output for Demo
+- `summary()` dict for programmatic use
+
+### Test baseline: 250/250 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
+
+## Phase 2 — Comprehensive Acceptance Report Baseline (next)
