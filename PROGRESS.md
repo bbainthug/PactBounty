@@ -115,4 +115,36 @@
 
 ### Test baseline: 168/168 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
 
-## Phase 3 — TBD
+## Phase 2 — Revision Feedback Generation Baseline ✅ COMPLETE
+
+### Completed Steps
+| Step | File | Status |
+|------|------|--------|
+| Feedback engine | `src/pactbounty/acceptance/feedback.py` | ✅ |
+| Feedback tests | `tests/test_feedback.py` | ✅ 47/47 |
+
+### Failure Modes Covered
+| Source | Rule / Dimension | Template |
+|--------|-----------------|---------|
+| deterministic | `word_count` | ✅ |
+| deterministic | `required_sections` | ✅ |
+| deterministic | `protocol_coverage` | ✅ |
+| deterministic | `references` | ✅ |
+| deterministic | `no_placeholders` | ✅ |
+| deterministic | `no_duplicate_stuffing` | ✅ |
+| semantic | `mechanism_explanation` | ✅ |
+| semantic | `protocol_comparison` | ✅ |
+| semantic | `risk_specificity` | ✅ |
+| semantic | `task_brief_alignment` | ✅ |
+| semantic | `reference_material_usage` | ✅ |
+| semantic | `factual_conflicts` | ✅ |
+
+### Key Properties
+- Disclaimer present: no payment promise, no final-arbiter claim
+- Template path fully offline
+- LLM-enhanced path: optional, falls back to template on error
+- `as_text()` for human-readable submission to submitter
+
+### Test baseline: 215/215 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
+
+## Phase 2 — v1/v2 Version Diff Baseline (next)
