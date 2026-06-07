@@ -87,4 +87,32 @@
 
 ### Test baseline: 135/135 passed — `.venv/bin/python -m pytest tests/ -v`
 
+## Phase 2 — Semantic Acceptance Baseline ✅ COMPLETE
+
+### Completed Steps
+| Step | File | Status |
+|------|------|--------|
+| Reference brief | `reference_docs/restaking_brief.md` | ✅ |
+| Semantic checker | `src/pactbounty/acceptance/semantic.py` | ✅ |
+| Semantic pass fixture | `samples/reports/semantic_pass_report.md` | ✅ |
+| Semantic fail fixture | `samples/reports/semantic_fail_report.md` | ✅ |
+| Semantic tests | `tests/test_semantic.py` | ✅ 33/33 + 2 skipped |
+
+### Dimensions Covered
+| Dimension | Description |
+|-----------|-------------|
+| `mechanism_explanation` | Explains AVS, slashing, ETH reuse mechanics |
+| `protocol_comparison` | Substantive architectural diff ≥2 protocols |
+| `risk_specificity` | Concrete risks (contagion, LRT depeg, etc.) |
+| `task_brief_alignment` | Addresses all 4 brief questions |
+| `reference_material_usage` | Grounded in verifiable facts |
+| `factual_conflicts` | No incorrect claims vs reference brief |
+
+### LLM handling
+- Key present: uses OpenAIClient (gpt-4o-mini, JSON mode)
+- Key absent: raises LLMUnavailableError; inject MockLLMClient for offline tests
+- Integration tests auto-skip when OPENAI_API_KEY absent
+
+### Test baseline: 168/168 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
+
 ## Phase 3 — TBD
