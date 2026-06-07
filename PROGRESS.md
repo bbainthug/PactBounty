@@ -65,4 +65,26 @@
 
 ### Test baseline: 99/99 passed — `.venv/bin/python -m pytest tests/ -v`
 
-## Phase 2 — TBD
+## Phase 2 — Deterministic Acceptance Baseline ✅ COMPLETE
+
+### Completed Steps
+| Step | File | Status |
+|------|------|--------|
+| Deterministic checker | `src/pactbounty/acceptance/deterministic.py` | ✅ |
+| Pass fixture | `samples/reports/pass_restaking_report.md` | ✅ |
+| Fail fixtures (×4) | `samples/reports/fail_*.md` | ✅ |
+| Deterministic tests | `tests/test_deterministic.py` | ✅ 36/36 |
+
+### Rules Covered
+| Rule ID | Description |
+|---------|-------------|
+| `word_count` | Minimum 800 words |
+| `required_sections` | introduction, protocol, risk, conclusion present |
+| `protocol_coverage` | ≥2 known restaking protocols named |
+| `references` | ≥3 reference indicators (URLs, [N], citations) |
+| `no_placeholders` | No TODO/FIXME/TBD/[INSERT]/empty sections |
+| `no_duplicate_stuffing` | Duplicate line ratio ≤15% |
+
+### Test baseline: 135/135 passed — `.venv/bin/python -m pytest tests/ -v`
+
+## Phase 3 — TBD

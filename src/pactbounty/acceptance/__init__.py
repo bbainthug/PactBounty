@@ -1,0 +1,1 @@
+"""PactBounty acceptance sub-package."""
