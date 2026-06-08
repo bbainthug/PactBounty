@@ -317,4 +317,29 @@ Explorer URL : [local simulation — not a real on-chain tx]  ← was fake ether
 
 ### Test baseline: 415/415 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
 
-## Phase 5 — Streamlit Demo UI (next)
+## Phase 5 — Streamlit Demo UI Baseline ✅ COMPLETE
+
+### Task 1: Five-Page Streamlit UI ✅
+| File | Pages |
+|------|-------|
+| `app.py` | 5 pages |
+
+**Pages:**
+1. Create Task — fixed demo task, run flow button
+2. Submit Deliverable — v1 fail + feedback + v2 pass tabs + diff
+3. Acceptance Report — full report text + step log
+4. Policy & Approval — policy checks + human confirmation gate
+5. Receipt & Audit — local simulated receipt + Phase 0 real evidence + audit log
+
+**Key safety properties:**
+- Policy gate before settlement (human_confirmed=True required)
+- Local simulated receipt labeled `[local simulation — not a real on-chain tx]`
+- Phase 0 real tx hash shown separately with clear distinction note
+- No API key displayed anywhere
+- Reset button clears all session state
+
+**Launch command:** `.venv/bin/streamlit run app.py`
+
+### Test baseline: 415/415 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
+
+## Phase 5 — Demo Samples & Reference (Task 2, next)
