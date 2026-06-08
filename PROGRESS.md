@@ -355,4 +355,18 @@ Explorer URL : [local simulation — not a real on-chain tx]  ← was fake ether
 **Demo stability confirmed:** v1 FAIL (154w) → 6 feedback items → v2 PASS (865w)  
 **No sensitive information in any sample file**
 
-## Phase 5 — README & Security Boundary (Task 3, next)
+## Phase 5 — README & Security Boundary ✅ COMPLETE
+
+### Task 3: README & Security Boundary Explanation ✅
+**README.md** updated with:
+- What the project does (5-step pipeline)
+- Security boundaries table (real CAW = Phase 0 only, never in demo)
+- Real CAW evidence vs local simulation distinction table
+- Architecture module map
+- Setup instructions
+- CLI demo command + Streamlit launch command
+- Test command + baseline
+- Phase 0 evidence file listing
+- "AI is NOT the final arbiter" statement
+
+## Phase 5 — Final Demo Rehearsal & Evidence Archive (Task 4, next)
