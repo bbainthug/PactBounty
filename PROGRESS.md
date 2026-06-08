@@ -369,4 +369,24 @@ Explorer URL : [local simulation — not a real on-chain tx]  ← was fake ether
 - Phase 0 evidence file listing
 - "AI is NOT the final arbiter" statement
 
-## Phase 5 — Final Demo Rehearsal & Evidence Archive (Task 4, next)
+## Phase 5 — Final Demo Rehearsal & Evidence Archive ✅ COMPLETE
+
+### Task 4: Final Demo Rehearsal & Evidence Archive ✅
+| Item | Result |
+|------|--------|
+| `scripts/demo.py` | exit 0, 15 audit events |
+| `app.py` (Streamlit) | syntax OK, all 5 pages |
+| Full test suite | 415/415 passed, 2 skipped |
+| `docs/demo_evidence_archive.md` | Real Phase 0 evidence + demo simulation distinction |
+
+**Demo state flow:**
+```
+DRAFT→OPEN→IN_REVIEW(v1 FAIL)→feedback→OPEN→IN_REVIEW(v2 PASS)→ACCEPTED→
+awaiting_human_approval→[confirm]→settlement confirmed (local sim)→receipt
+```
+
+**Evidence distinction:**
+- Real: Phase 0 tx `0xb684d1...` on Sepolia (block 11007701) — committed in `phase0/results/`
+- Simulated: Demo receipt `0xdemo-...` — labeled `[local simulation]` in UI and CLI
+
+## Phase 5 COMPLETE ✅ — Test baseline: 415/415 passed, 2 skipped
