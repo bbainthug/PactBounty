@@ -12,14 +12,12 @@ No real CAW writes. No new Pact. No real transfer. No API key printed.
 """
 
 import json
-import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 import streamlit as st
 
-ROOT = Path(__file__).parent.parent
-sys.path.insert(0, str(ROOT / "src"))
+ROOT = Path(__file__).parent  # project root — pactbounty installed via pip install -e .
 
 from pactbounty.acceptance.deterministic import AcceptanceConfig
 from pactbounty.acceptance.semantic import DIMENSIONS, DimensionResult, SemanticResult

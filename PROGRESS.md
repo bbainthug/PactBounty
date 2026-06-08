@@ -389,4 +389,34 @@ awaiting_human_approval→[confirm]→settlement confirmed (local sim)→receipt
 - Real: Phase 0 tx `0xb684d1...` on Sepolia (block 11007701) — committed in `phase0/results/`
 - Simulated: Demo receipt `0xdemo-...` — labeled `[local simulation]` in UI and CLI
 
-## Phase 5 COMPLETE ✅ — Test baseline: 415/415 passed, 2 skipped
+## Phase 5 — Streamlit Launch Smoke Hardening ✅ COMPLETE
+
+### Fix Applied
+| Problem | Fix |
+|---------|-----|
+| `ModuleNotFoundError: pactbounty` on streamlit launch | `pip install -e .` (editable install) |
+| `pyproject.toml` used unsupported `setuptools.backends.legacy:build` | Changed to `setuptools.build_meta` |
+| `app.py` used `sys.path.insert` hack | Removed — package now installed |
+| `scripts/demo.py` used `sys.path.insert` hack | Removed — package now installed |
+
+### New Smoke Tests (15)
+`tests/test_smoke.py`:
+- `pactbounty` importable without sys.path hack ✅
+- All key modules importable ✅
+- `app.py` has no `sys.path.insert` ✅
+- `scripts/demo.py` has no `sys.path.insert` ✅
+- All sample files and Phase 0 evidence present ✅
+- `app.py` and `demo.py` syntax OK ✅
+- `scripts/demo.py` exits 0 as subprocess ✅
+- No API key in demo output ✅
+- Simulated receipt has no real Etherscan URL ✅
+
+### Streamlit Launch Verification
+```bash
+pip install -e .            # install pactbounty (one-time)
+.venv/bin/streamlit run app.py  # launch from project root
+# → http://localhost:8501
+```
+Import verified: `pactbounty` resolves via installed package, not sys.path hack.
+
+### Test baseline: 430/430 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
