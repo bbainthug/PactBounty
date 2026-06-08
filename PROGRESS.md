@@ -420,3 +420,26 @@ pip install -e .            # install pactbounty (one-time)
 Import verified: `pactbounty` resolves via installed package, not sys.path hack.
 
 ### Test baseline: 430/430 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
+
+## Judge-Ready Demo Package ✅ COMPLETE
+
+### Documents Added
+| File | Purpose |
+|------|---------|
+| `docs/demo-script.md` | 3-5 minute judge demo pitch (problem, flow, CAW evidence, safety boundary) |
+| `docs/judge-run-checklist.md` | Step-by-step judge verification guide (tests, CLI, Streamlit, expected output) |
+| `docs/evidence-index.md` | Central evidence index (real Phase 0 CAW, local simulation, test coverage, docs map) |
+| `docs/handoff-context.md` | Next-session onboarding (commit table updated with code baseline vs handoff commit) |
+
+### Final Verification
+| Check | Result |
+|-------|--------|
+| Full test suite | 430/430 passed, 2 skipped ✅ |
+| CLI demo | exit 0, DEMO COMPLETE, Explorer URL = [local simulation] ✅ |
+| Streamlit smoke (`test_smoke.py`) | 15/15 ✅ |
+| No API key in any output | ✅ |
+| No real Etherscan URL in simulated receipt | ✅ |
+| Real Phase 0 tx hash accessible | `0xb684d1...` in `phase0/results/transaction_tracking_positive.json` ✅ |
+| No new CAW writes / Pact / transfer | ✅ |
+
+### Test baseline: 430/430 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
