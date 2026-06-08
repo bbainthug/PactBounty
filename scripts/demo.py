@@ -118,10 +118,13 @@ def main() -> None:
         f"Error: {flow.error}"
     )
 
+    # Load the updated task (status=ACCEPTED after flow)
+    accepted_task = store.load_task(task.task_id)
+
     _sep("STEP 14: Generate Payment Proposal")
 
     proposal = generate_payment_proposal(
-        task=flow.v2_report.deterministic and task,
+        task=accepted_task,
         acceptance_report=flow.v2_report,
         registered_recipient=registered_recipient,
         boundary=boundary,
@@ -139,6 +142,7 @@ def main() -> None:
     settlement = run_settlement_flow(
         proposal=proposal,
         store=store,
+        task=accepted_task,
         mode=BoundaryMode.STUB,
         boundary=boundary,
         simulated_tx_hash="0xdemo-tx-hash-local-only",

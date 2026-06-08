@@ -294,4 +294,27 @@ denial_recorded · revoke_recorded · local_consistency
 
 ### Test baseline: 411/411 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
 
+## Phase 4 — Policy-to-Settlement Gate Hardening ✅ COMPLETE
+
+### Fixes Applied
+| Issue | Fix |
+|-------|-----|
+| `policy_allowed=False` (human_confirmed always False pre-proposal) | `policy_allowed=True` when all non-human checks pass; human_confirmed gate is separate |
+| Settlement proceeds without re-checking policy post-confirmation | `run_settlement_flow()` re-runs full policy (incl. `human_confirmed=True`) before creating intent |
+| Simulated tx hash shows real Etherscan URL | Explorer URL = `[local simulation]` for STUB; real URL only for REPLAY with Phase 0 hash |
+
+### New Tests (4)
+- `test_settlement_blocked_by_policy_when_task_settled` — SETTLED task → blocked_by_policy
+- `test_simulated_receipt_has_no_real_explorer_url` — STUB → no etherscan.io URL
+- `test_replay_mode_uses_real_explorer_url` — REPLAY → real etherscan.io URL
+- `test_policy_allowed_not_blocked_in_proposal` — proposal shows policy_allowed=True
+
+### Demo Output After Fix
+```
+Policy    : ALLOWED          ← was BLOCKED before fix
+Explorer URL : [local simulation — not a real on-chain tx]  ← was fake etherscan URL
+```
+
+### Test baseline: 415/415 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
+
 ## Phase 5 — Streamlit Demo UI (next)

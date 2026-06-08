@@ -230,6 +230,68 @@ def test_replay_mode_uses_phase0_evidence(tmp_path):
 # Summary
 # ---------------------------------------------------------------------------
 
+def test_settlement_blocked_by_policy_when_task_settled(tmp_path):
+    """A SETTLED task must be blocked by policy gate before settlement."""
+    from pactbounty.models import BountyStatus
+    # Make a task that's already SETTLED
+    settled_task = BountyTask(
+        task_id="task-001",
+        title="Restaking Report",
+        description="Test",
+        amount="0.001",
+        token_id="SETH",
+        chain_id="SETH",
+        status=BountyStatus.SETTLED,
+        created_at=NOW,
+        updated_at=NOW,
+    )
+    result = run_settlement_flow(
+        proposal=_proposal(confirmed=True),
+        store=_store(tmp_path),
+        task=settled_task,
+        mode=BoundaryMode.STUB,
+        boundary=load_boundary(mode=BoundaryMode.STUB),
+    )
+    assert result.final_status == "blocked_by_policy"
+    assert result.receipt_summary is None
+    assert "policy" in result.error.lower()
+
+
+def test_simulated_receipt_has_no_real_explorer_url(tmp_path):
+    """Simulated tx hash must not produce a real Etherscan explorer URL."""
+    result = run_settlement_flow(
+        proposal=_proposal(confirmed=True),
+        store=_store(tmp_path),
+        mode=BoundaryMode.STUB,
+        boundary=load_boundary(mode=BoundaryMode.STUB),
+        simulated_tx_hash="0xsimulated-test-hash",
+    )
+    assert result.final_status == "confirmed"
+    explorer = result.receipt_summary["explorer_url"]
+    assert "etherscan.io" not in explorer
+    assert "simulation" in explorer.lower() or "local" in explorer.lower()
+
+
+def test_replay_mode_uses_real_explorer_url(tmp_path):
+    """Phase 0 replay with real tx hash should show real Etherscan URL."""
+    result = run_settlement_flow(
+        proposal=_proposal(confirmed=True),
+        store=_store(tmp_path),
+        mode=BoundaryMode.REPLAY,
+        results_dir=PHASE0,
+    )
+    assert result.final_status == "confirmed"
+    explorer = result.receipt_summary["explorer_url"]
+    assert "etherscan.io" in explorer
+
+
+def test_policy_allowed_not_blocked_in_proposal():
+    """After acceptance passes, proposal must show policy_allowed=True."""
+    proposal = _proposal(confirmed=False)
+    assert proposal.policy_allowed is True
+    assert proposal.human_confirmed is False
+
+
 def test_summary_serialisable(tmp_path):
     import json
     result = run_settlement_flow(
@@ -238,4 +300,5 @@ def test_summary_serialisable(tmp_path):
         mode=BoundaryMode.STUB,
         boundary=load_boundary(mode=BoundaryMode.STUB),
     )
+    json.dumps(result.summary(), default=str)
     json.dumps(result.summary(), default=str)

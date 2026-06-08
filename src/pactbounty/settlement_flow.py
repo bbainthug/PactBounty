@@ -18,6 +18,8 @@ from typing import Optional
 
 from .approval import PaymentProposal
 from .caw.boundary import BoundaryMode, CAWBoundarySummary, load_boundary
+from .models import BountyTask
+from .policy import run_policy_checks
 from .replay import run_replay
 from .settlement import (
     DuplicateSettlementError,
@@ -63,6 +65,7 @@ class FlowSettlementResult:
 def run_settlement_flow(
     proposal: PaymentProposal,
     store: TaskStore,
+    task: Optional[BountyTask] = None,
     mode: BoundaryMode = BoundaryMode.STUB,
     results_dir: Optional[Path] = None,
     boundary: Optional[CAWBoundarySummary] = None,
@@ -76,11 +79,12 @@ def run_settlement_flow(
     Args:
         proposal: Confirmed PaymentProposal (human_confirmed must be True).
         store: TaskStore for persistence.
+        task: BountyTask for full policy re-check (required for policy gate).
         mode: REPLAY (uses Phase 0 evidence) or STUB (in-memory).
         results_dir: Phase 0 results directory (REPLAY mode).
         boundary: Pre-loaded boundary (skips file loading).
-        simulated_tx_hash: Tx hash to use in confirmed path.
-        simulated_cobo_tx_id: Cobo tx id for confirmed path.
+        simulated_tx_hash: Tx hash for confirmed path (STUB/test only).
+        simulated_cobo_tx_id: Cobo tx id for confirmed path (STUB/test only).
         simulate_failure: If True, simulate a failed settlement.
         simulate_manual_review: If True, route to manual review.
 
@@ -97,20 +101,39 @@ def run_settlement_flow(
         result.final_status = "blocked_no_confirmation"
         return result
 
-    registry = SettlementRegistry(store=store)
-
     # Load / reuse boundary for replay check
     if boundary is None:
         boundary = load_boundary(mode=mode, results_dir=results_dir)
+
+    # --- Policy gate (full check including human_confirmed=True) ---
+    if task is not None:
+        policy = run_policy_checks(
+            task=task,
+            acceptance_passed=proposal.acceptance_passed,
+            human_confirmed=True,
+            requested_amount=proposal.amount,
+            registered_recipient=proposal.registered_recipient,
+            requested_recipient=proposal.registered_recipient,
+            requested_chain=proposal.chain_id,
+            requested_token=proposal.token_id,
+            boundary=boundary,
+        )
+        if not policy.allowed:
+            result.error = f"Settlement blocked by policy: {policy.block_reason}"
+            result.final_status = "blocked_by_policy"
+            return result
+
+    registry = SettlementRegistry(store=store)
 
     # Replay verification
     replay = run_replay(boundary=boundary)
     result.replay_consistent = replay.overall_consistent
 
-    # Derive tx details from Phase 0 evidence (REPLAY) or from parameters
+    # Derive tx details — only use real Etherscan URL for REPLAY mode with real hash
+    is_replay = (mode == BoundaryMode.REPLAY)
     tx_hash = simulated_tx_hash
     cobo_tx_id = simulated_cobo_tx_id
-    if mode == BoundaryMode.REPLAY and boundary.tracking:
+    if is_replay and boundary.tracking:
         tx_hash = tx_hash or boundary.tracking.transaction_hash
         cobo_tx_id = cobo_tx_id or boundary.tracking.cobo_transaction_id
     if not tx_hash:
@@ -118,7 +141,12 @@ def run_settlement_flow(
     if not cobo_tx_id:
         cobo_tx_id = f"cobo-sim-{proposal.task_id}"
 
-    explorer_url = f"https://sepolia.etherscan.io/tx/{tx_hash}"
+    # Only show real Etherscan URL when using Phase 0 replay evidence
+    real_hash = is_replay and boundary.tracking and tx_hash == boundary.tracking.transaction_hash
+    if real_hash:
+        explorer_url = f"https://sepolia.etherscan.io/tx/{tx_hash}"
+    else:
+        explorer_url = "[local simulation — not a real on-chain tx]"
 
     try:
         # Create intent

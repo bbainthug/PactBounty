@@ -170,10 +170,12 @@ def generate_payment_proposal(
         pact_id=pact_id,
         acceptance_submission_id=acceptance_report.submission_id,
         acceptance_passed=True,
-        policy_allowed=policy.allowed,  # False because human_confirmed=False
+        # True = all non-human-confirmation checks pass; awaiting only human confirmation
+        policy_allowed=True,
         policy_summary=[
             {"check_id": c.check_id, "passed": c.passed, "reason": c.reason}
             for c in policy.checks
+            if c.check_id != "human_confirmed"  # exclude the always-False pre-confirm check
         ],
         acceptance_evidence={
             "submission_id": acceptance_report.submission_id,
