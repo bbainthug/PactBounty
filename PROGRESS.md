@@ -342,4 +342,17 @@ Explorer URL : [local simulation — not a real on-chain tx]  ← was fake ether
 
 ### Test baseline: 415/415 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
 
-## Phase 5 — Demo Samples & Reference (Task 2, next)
+## Phase 5 — Demo Samples & Reference ✅ COMPLETE
+
+### Task 2: Demo Samples & Reference Material ✅
+| File | Status |
+|------|--------|
+| `samples/README.md` | ✅ Added — explains all samples, demo chain, reference |
+| `demo_v1_report.md` | ✅ 154 words, factual errors → stable FAIL |
+| `demo_v2_report.md` | ✅ 865 words, corrected → stable PASS |
+| `reference_docs/restaking_brief.md` | ✅ Ground truth for semantic checker |
+
+**Demo stability confirmed:** v1 FAIL (154w) → 6 feedback items → v2 PASS (865w)  
+**No sensitive information in any sample file**
+
+## Phase 5 — README & Security Boundary (Task 3, next)
