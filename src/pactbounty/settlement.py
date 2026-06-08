@@ -97,8 +97,10 @@ class SettlementRegistry:
     ) -> SettlementIntent:
         """Create a new settlement intent.
 
-        Raises DuplicateSettlementError if one already exists for this task_id.
+        Raises DuplicateSettlementError if one already exists for this task_id
+        (in-memory OR persisted as a receipt in the store).
         """
+        # Check in-memory first
         if task_id in self._intents:
             existing = self._intents[task_id]
             raise DuplicateSettlementError(
@@ -106,6 +108,17 @@ class SettlementRegistry:
                 f"already exists for task '{task_id}'. "
                 "Use the existing request_id to avoid duplicate payment."
             )
+        # Check persisted receipt (cross-session idempotency)
+        try:
+            existing_receipt = self._store.load_settlement_receipt(task_id)
+            raise DuplicateSettlementError(
+                f"A confirmed settlement receipt already exists for task '{task_id}' "
+                f"(tx_hash='{existing_receipt.tx_hash}'). Duplicate payment blocked."
+            )
+        except Exception as e:
+            if isinstance(e, DuplicateSettlementError):
+                raise
+            pass  # TaskNotFoundError / missing receipt is expected — proceed
         now = datetime.now(timezone.utc).isoformat()
         intent = SettlementIntent(
             intent_id=intent_id,

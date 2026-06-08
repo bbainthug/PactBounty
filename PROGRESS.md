@@ -254,4 +254,44 @@ denial_recorded · revoke_recorded · local_consistency
 
 ### Test baseline: 376/376 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
 
-## Phase 4 — Task Flow Orchestration Baseline (next)
+## Phase 4 — End-to-End Local Flow ✅ COMPLETE
+
+### Task 1: Task Flow Orchestration Baseline ✅
+| File | Tests |
+|------|-------|
+| `src/pactbounty/orchestrator.py` | 12/12 |
+
+**Flow:** DRAFT→OPEN→IN_REVIEW(v1)→acceptance fail→feedback→OPEN→IN_REVIEW(v2)→acceptance pass→ACCEPTED→awaiting_human_approval  
+**15 audit events** · Stops at human gate, never reaches SETTLED
+
+### Task 2: Human Approval & Payment Proposal Baseline ✅
+| File | Tests |
+|------|-------|
+| `src/pactbounty/approval.py` | 13/13 |
+
+**Guards:** acceptance failed → raises · settled task → raises · no boundary → raises  
+**Proposal starts human_confirmed=False** · disclaimer on every proposal
+
+### Task 3: Settlement Flow & Recovery Baseline ✅
+| File | Tests |
+|------|-------|
+| `src/pactbounty/settlement_flow.py` | 13/13 |
+
+**Paths:** confirmed (receipt persisted) · failure (manual review) · duplicate_blocked (cross-session via stored receipt) · not_confirmed_blocked  
+**Replay consistent** verified on every confirmed path
+
+### Task 4: End-to-End CLI Demo ✅
+| File | Exit Code |
+|------|-----------|
+| `scripts/demo.py` | **0** |
+
+**Demo output:**
+- v1 FAIL → 6 feedback items → v2 PASS
+- Payment proposal generated (AWAITING HUMAN CONFIRMATION)
+- Human confirmed (local simulation)
+- Settlement confirmed: receipt tx_hash=0xdemo-...
+- 15 audit events covering full lifecycle
+
+### Test baseline: 411/411 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
+
+## Phase 5 — Streamlit Demo UI (next)
