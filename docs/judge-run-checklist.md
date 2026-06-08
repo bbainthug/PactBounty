@@ -1,19 +1,19 @@
-# PactBounty — Judge Run Checklist
+# PactBounty — 评委运行清单
 
-> Follow these steps to verify PactBounty from scratch.
-> No CAW API key required. No OpenAI key required. Fully offline.
+> 按以下步骤从零验证 PactBounty。
+> 无需 CAW API Key。无需 OpenAI Key。完全离线可运行。
 
 ---
 
-## Prerequisites
+## 前提条件
 
 - Python 3.11+
-- macOS / Linux (zsh or bash)
-- ~2 minutes
+- macOS / Linux（zsh 或 bash）
+- 约 2 分钟
 
 ---
 
-## Step 1 — Install Dependencies
+## 第 1 步 — 安装依赖
 
 ```bash
 cd /path/to/PactBounty
@@ -22,49 +22,49 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-**Expected:** No errors. `pactbounty` package installed.
+**预期：** 无报错，`pactbounty` 包已安装（必须用 `-e`，否则包无法导入）。
 
 ---
 
-## Step 2 — Run Full Test Suite
+## 第 2 步 — 运行全量测试
 
 ```bash
 .venv/bin/python -m pytest tests/ -v
 ```
 
-**Expected output:**
+**预期输出：**
 ```
 430 passed, 2 skipped
 ```
 
-The 2 skipped tests are OpenAI integration tests that require an API key. All 430 other tests run offline.
+2 个 skipped 测试是 OpenAI 集成测试，需要 API Key 才能运行，不影响 demo。其余 430 个测试完全离线。
 
-**What's covered:**
-- Phase 0 evidence integrity (7 JSON files present and valid)
-- Data models and state machine transitions
-- Deterministic acceptance engine (6 rules)
-- Semantic acceptance engine (6 dimensions, mock LLM)
-- Feedback generation (12 failure modes)
-- v1/v2 diff engine
-- Comprehensive acceptance report
-- CAW boundary (REPLAY/STUB modes)
-- Policy gate (8 checks)
-- Settlement idempotency (cross-session via stored receipt)
-- Phase 0 replay verification
-- End-to-end orchestration flow
-- Payment proposal generation
-- Settlement flow with policy re-check
-- Streamlit/CLI launch smoke (subprocess run, no API key in output, no fake Etherscan URL)
+**测试覆盖范围：**
+- Phase 0 证据文件完整性（7 个 JSON 文件）
+- 数据模型与状态机转换
+- 确定性验收引擎（6 条规则）
+- 语义验收引擎（6 个维度，使用 MockLLM 离线运行）
+- 反馈生成（12 种失败模式）
+- v1/v2 差异分析引擎
+- 综合验收报告
+- CAW Boundary（REPLAY/STUB 模式）
+- Policy 门控（8 项检查）
+- 结算幂等性（跨 session 防重复）
+- Phase 0 Replay 验证
+- 端到端编排流程
+- 付款建议生成
+- 含 Policy 重检的结算流程
+- Streamlit/CLI 启动 smoke（子进程运行 demo，验证无 API Key 输出、无伪造 Etherscan URL）
 
 ---
 
-## Step 3 — Run CLI Demo
+## 第 3 步 — 运行 CLI Demo
 
 ```bash
 .venv/bin/python scripts/demo.py
 ```
 
-**Expected output (key lines):**
+**预期关键输出：**
 ```
 v1 acceptance  : FAIL
 v2 acceptance  : PASS
@@ -77,69 +77,76 @@ Explorer URL   : [local simulation — not a real on-chain tx]
 No real CAW writes | No new Pact | No real transfer | No API key printed
 ```
 
-**Exit code:** 0
+**退出码：** 0
 
 ---
 
-## Step 4 — Run Streamlit Demo
+## 第 4 步 — 运行 Streamlit Demo
 
 ```bash
 .venv/bin/streamlit run app.py
 ```
 
-Open **http://localhost:8501** in a browser.
+浏览器打开 **http://localhost:8501**。
 
-**Five pages to verify:**
+**五页验证要点：**
 
-| Page | What to check |
-|------|---------------|
-| 1. Create Task | Task details shown; click "Run Full Demo Flow" |
-| 2. Submit Deliverable | v1 FAIL (154w) + 6 feedback items; v2 PASS (865w) + diff |
-| 3. Acceptance Report | Full report text; step log with ✅/❌ markers |
-| 4. Policy & Approval | 8 policy checks all ✅; click "Confirm Payment" |
-| 5. Receipt & Audit | Local simulation receipt labeled; Phase 0 real tx hash shown separately; 15 audit events |
+| 页面 | 验证内容 |
+|------|---------|
+| 1. 创建任务 | 任务详情显示；点击"▶ 运行完整演示流程" |
+| 2. 提交交付物 | v1 未通过（154字）+ 6 条反馈；v2 已通过（865字）+ 差异分析 |
+| 3. 验收报告 | 完整报告文本；步骤日志含 ✅/❌ |
+| 4. Policy 与审批 | 8 项 Policy 检查全部 ✅；点击"确认付款" |
+| 5. Receipt 与审计 | 本地模拟 Receipt 有明确标注；Phase 0 真实 tx hash 单独展示；15 条审计事件 |
 
-**Key things to verify on page 5:**
-- Receipt tx hash starts with `0xdemo-` and is labeled "local simulation"
-- Phase 0 real tx hash is `0xb684d10629d78b413c7eeeb79f1661dd9ab6504c1567a07e068bbdad08abf9fe`
-- The distinction note reads: "Phase 0 tx hash above is a real Sepolia testnet transaction. The receipt above is a local simulation..."
+**第 5 页重点核查：**
+- Receipt tx hash 以 `0xdemo-` 开头，标注为 local simulation
+- Phase 0 真实 tx hash：`0xb684d10629d78b413c7eeeb79f1661dd9ab6504c1567a07e068bbdad08abf9fe`
+- 区分说明："Phase 0 tx hash above is a real Sepolia testnet transaction. The receipt above is a local simulation..."
 
 ---
 
-## Step 5 — Verify Phase 0 Real CAW Evidence
+## 第 5 步 — 核查 Phase 0 真实 CAW 证据
 
-These files contain real on-chain evidence from CAW integration testing (read-only, not re-executed):
+以下文件包含 CAW 集成测试的真实链上记录（只读，不重新执行）：
 
 ```
-phase0/results/read_only_smoke.json          — wallet active, SETH balance
-phase0/results/pact_approval_check.json      — real pact approved via mobile app
-phase0/results/positive_policy_transfer.json — real SETH transfer through CAW policy
-phase0/results/transaction_tracking_positive.json — real tx hash, block 11007701
-phase0/results/negative_policy_transfer.json — policy denial (TRANSFER_LIMIT_EXCEEDED)
-phase0/results/phase0_summary.json           — summary of all 5 steps
-phase0/results/phase0_summary.md             — human-readable summary
+phase0/results/read_only_smoke.json              — 钱包状态、SETH 余额
+phase0/results/pact_approval_check.json          — 真实 Pact，通过手机 App 审批
+phase0/results/positive_policy_transfer.json     — 真实 SETH 转账，通过 CAW Policy
+phase0/results/transaction_tracking_positive.json — 真实 tx hash，block 11007701
+phase0/results/negative_policy_transfer.json     — Policy 拒绝（TRANSFER_LIMIT_EXCEEDED）
+phase0/results/phase0_summary.json               — 5 个步骤汇总
+phase0/results/phase0_summary.md                 — 可读版摘要
 ```
 
-Real tx hash: `0xb684d10629d78b413c7eeeb79f1661dd9ab6504c1567a07e068bbdad08abf9fe`
-Sepolia Etherscan: https://sepolia.etherscan.io/tx/0xb684d10629d78b413c7eeeb79f1661dd9ab6504c1567a07e068bbdad08abf9fe
+真实 tx hash：
+```
+0xb684d10629d78b413c7eeeb79f1661dd9ab6504c1567a07e068bbdad08abf9fe
+```
+
+Sepolia Etherscan：
+```
+https://sepolia.etherscan.io/tx/0xb684d10629d78b413c7eeeb79f1661dd9ab6504c1567a07e068bbdad08abf9fe
+```
 
 ---
 
-## What You Will NOT See
+## 你不会看到的内容
 
-- No API key printed in any output (`caw_` tokens never appear)
-- No real Etherscan URL in the demo receipt (only in Phase 0 real evidence section)
-- No automatic payment without human confirmation
-- No new Pact created
-- No real transfer executed
+- 任何输出中不会出现 API Key（`caw_` 前缀的 token 永远不会打印）
+- Demo Receipt 中不会出现真实 Etherscan URL（仅 Phase 0 真实证据区域显示）
+- 没有人工确认就不会自动付款
+- 不会创建新 Pact
+- 不会执行真实转账
 
 ---
 
-## If Something Fails
+## 常见问题排查
 
-| Symptom | Fix |
-|---------|-----|
-| `ModuleNotFoundError: pactbounty` | Run `pip install -e ".[dev]"` |
-| Streamlit not found | Run `pip install -e ".[dev]"` |
-| Port 8501 in use | `pkill -f streamlit` then retry |
-| 2 tests skipped | Normal — those require `OPENAI_API_KEY` |
+| 现象 | 解决方法 |
+|------|---------|
+| `ModuleNotFoundError: pactbounty` | 执行 `pip install -e ".[dev]"` |
+| Streamlit 找不到 | 执行 `pip install -e ".[dev]"` |
+| 8501 端口被占用 | `pkill -f streamlit` 后重试 |
+| 2 个测试 skipped | 正常 — 需要 `OPENAI_API_KEY` 才能运行 |

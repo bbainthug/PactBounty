@@ -1,13 +1,15 @@
-# PactBounty — Evidence Index
+# PactBounty — 证据索引 / Evidence Index
 
+> 集中索引所有证据：真实 CAW 链上记录、本地模拟记录、测试覆盖、关键文档。
 > Central index of all evidence: real CAW on-chain records, local simulation records, test coverage, and key documentation.
 
 ---
 
-## Real CAW Evidence (Phase 0, Sepolia Testnet)
+## 真实 CAW 证据（Phase 0，Sepolia 测试网）/ Real CAW Evidence
 
-These are genuine on-chain records from Phase 0 CAW SDK integration testing.
-**They are not re-executed in demo mode.**
+> ⚠️ 这些是 Phase 0 CAW SDK 集成测试的真实链上记录。**Demo 模式不重新执行这些脚本。**
+> These are genuine on-chain records from Phase 0 CAW SDK integration testing.
+> **They are not re-executed in demo mode.**
 
 | Evidence | File | Key Value |
 |----------|------|-----------|
@@ -37,9 +39,10 @@ https://sepolia.etherscan.io/tx/0xb684d10629d78b413c7eeeb79f1661dd9ab6504c1567a0
 
 ---
 
-## Local Simulation Evidence (Demo Path)
+## 本地模拟证据（Demo 路径）/ Local Simulation Evidence
 
-These are generated locally during demo runs. They are **not real on-chain transactions**.
+> ⚠️ 以下记录由 demo 本地生成，**不是真实链上交易**。
+> These are generated locally during demo runs. They are **not real on-chain transactions**.
 
 | Item | Value | Label |
 |------|-------|-------|
@@ -101,9 +104,9 @@ These are generated locally during demo runs. They are **not real on-chain trans
 
 ---
 
-## Key Documentation
+## 关键文档 / Key Documentation
 
-| File | Purpose |
+| File | Purpose / 用途 |
 |------|---------|
 | `README.md` | Project overview, security boundaries, setup, run instructions |
 | `PROGRESS.md` | All phases completion records with test baselines |

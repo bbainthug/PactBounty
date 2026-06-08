@@ -443,3 +443,22 @@ Import verified: `pactbounty` resolves via installed package, not sys.path hack.
 | No new CAW writes / Pact / transfer | ✅ |
 
 ### Test baseline: 430/430 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
+
+## Chinese Demo Localization ✅ COMPLETE
+
+### Changes Applied
+| File | Change |
+|------|--------|
+| `app.py` | Streamlit 五页 UI 主要文案改为中文（标题、按钮、说明、状态提示） |
+| `docs/demo-script.md` | 改写为中文演示讲稿，适合 3-5 分钟录屏，保留关键英文术语 |
+| `docs/judge-run-checklist.md` | 改写为中文评委运行清单（5 步，含预期输出） |
+| `docs/evidence-index.md` | 关键标题和说明补充中文，真实 CAW 与本地模拟区别加中文注释 |
+| `README.md` | 增加中文快速启动入口（4 条命令） |
+
+### Preserved
+- 所有核心业务逻辑不变
+- 关键英文术语保留：CAW、Policy、Receipt、Replay、STUB、local simulation
+- 测试逻辑不变（smoke 测试不依赖 UI 文案）
+- 安全边界说明完整保留（AI 非最终仲裁者、非 escrow、不自动放款）
+
+### Test baseline: 430/430 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`

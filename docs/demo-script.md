@@ -1,90 +1,95 @@
-# PactBounty — 3-5 Minute Demo Script
+# PactBounty — 中文演示讲稿
 
-> For live or recorded demo presentation to judges.
-> Estimated time: 3–5 minutes.
-
----
-
-## Opening (30 sec)
-
-"Bounty platforms today have a trust gap: once a researcher submits a report, who decides if it's good enough to get paid? A human reviewer reading 1,000-word reports at scale is slow and inconsistent. PactBounty asks: can an AI agent handle the acceptance decision, generate structured feedback, and prepare a verifiable payment proposal — while keeping humans in the loop for the final authorization?"
+> 适用于录屏或现场演示，预计时长 3–5 分钟。
+> 保留关键英文术语：CAW、Policy、Receipt、Replay、STUB、local simulation。
 
 ---
 
-## Problem & Solution (45 sec)
+## 开场（30 秒）
 
-**The problem:**
-- Research bounties require subjective quality judgments before payment
-- Manual review is slow; automated payment without review is risky
-- No audit trail from submission → acceptance → payment authorization
-
-**What PactBounty does:**
-1. AI runs deterministic checks (word count, required sections, protocol coverage, references, no placeholders, no stuffing)
-2. AI runs semantic checks (mechanism clarity, protocol comparison, risk specificity, factual accuracy vs reference brief)
-3. AI generates structured revision feedback if submission fails
-4. AI tracks what changed between v1 and v2
-5. AI generates a payment proposal with a full policy gate
-6. **Human explicitly confirms** before any settlement intent is created
-7. Every step is logged as an immutable audit event
+"当前的链上悬赏平台存在一个信任缺口：研究者提交报告后，谁来判断质量是否达标、是否值得付款？人工评审在规模化时很慢、且标准不一致。PactBounty 的核心问题是：AI 能否自动完成验收判断、生成结构化修改反馈、并准备一份可审计的付款建议——同时保留人工确认作为最终关卡？"
 
 ---
 
-## Live Demo Walkthrough (2 min)
+## 问题与方案（45 秒）
 
-### Page 1 — Create Task
-"Here's the bounty: a restaking ecosystem research report. 0.001 SETH, Sepolia testnet. The acceptance criteria are fixed: 800 words, required sections, protocol coverage, no placeholders."
+**痛点：**
+- 研究类悬赏需要主观质量判断才能付款
+- 纯人工评审慢；无评审直接自动打款风险高
+- 从提交到验收到付款授权，没有可追溯的审计链
 
-Press **Run Full Demo Flow**.
-
-### Page 2 — Submit Deliverable
-"v1 was rejected — only 154 words, missing protocol comparison, factual errors about EigenLayer. The AI generated 6 specific feedback items: add word count, fix mechanism explanation, add protocol comparison, etc.
-
-v2 was accepted — 865 words, all deterministic checks pass, all 6 semantic dimensions pass. The diff shows +711 words, fixed issues include mechanism_explanation and factual_conflicts."
-
-### Page 3 — Acceptance Report
-"Here's the full acceptance report. Both deterministic and semantic results are visible. Every report includes a disclaimer: the AI is advisory, not the final arbiter."
-
-### Page 4 — Policy & Approval
-"Before any payment proposal is generated, 8 policy checks run: acceptance passed, not already settled, amount consistent, recipient consistent, chain/token consistent, CAW boundary available, no denial risk. All pass — policy is ALLOWED.
-
-Notice: human confirmation is required here. The system will not proceed without it."
-
-Click **Confirm Payment**.
-
-### Page 5 — Receipt & Audit
-"Settlement runs after confirmation. The receipt shows a local simulation — tx hash is `0xdemo-local-simulated-tx`, explicitly labeled as not a real on-chain transaction.
-
-Below that, the real Phase 0 evidence: a genuine Sepolia testnet transaction from our CAW integration smoke test — tx hash `0xb684d1...`, block 11007701, verified on Etherscan.
-
-The audit log shows 15+ events covering the full lifecycle."
+**PactBounty 的解法：**
+1. AI 运行 6 条确定性规则（字数、必要章节、协议覆盖率、参考来源、无占位符、无重复填充）
+2. AI 运行 6 个语义维度（机制说明、协议比较、风险具体性、事实准确性等）
+3. 若提交不通过，AI 生成结构化修改反馈
+4. AI 追踪 v1 → v2 的版本改进（Jaccard 相似度差异分析）
+5. AI 生成含 8 项 Policy 检查的付款建议
+6. **人工显式确认**后，才创建结算意图
+7. 每个步骤都记录为不可篡改的审计事件
 
 ---
 
-## CAW Integration Highlight (30 sec)
+## 演示操作步骤（2 分钟）
 
-"The Cobo Agentic Wallet integration was validated in Phase 0:
-- We created a real Pact on the CAW platform, got it approved via the mobile app
-- Executed a real SETH transfer through the CAW policy engine
-- Confirmed policy denial when amount exceeded the limit
-- Tracked the transaction on-chain to block 11007701
+### 第 1 页 — 创建任务
 
-That real CAW evidence is embedded in this demo as read-only REPLAY mode. The demo itself does not make new CAW API calls — all settlement in the demo is local simulation, clearly labeled."
+"这是本次演示的悬赏任务：一份 Restaking 生态研究报告，金额 0.001 SETH，Sepolia 测试网。验收标准是固定的：800 字以上、必要章节、协议覆盖、无占位符。"
+
+点击 **▶ 运行完整演示流程**。
+
+### 第 2 页 — 提交交付物
+
+"v1 被拒绝——只有 154 字，缺少协议比较，EigenLayer 的机制描述有事实错误。AI 给出了 6 条具体反馈：补充字数、修正机制说明、添加协议比较等。
+
+v2 通过了——865 字，6 条确定性规则全部通过，6 个语义维度全部通过。差异分析显示增加了 711 字，mechanism_explanation 和 factual_conflicts 等问题已修复。"
+
+### 第 3 页 — 验收报告
+
+"这里是完整的验收报告，确定性和语义结果都可以看到。每份报告都包含免责声明：AI 是建议性的，不是最终仲裁者（AI is advisory, not the final arbiter）。"
+
+### 第 4 页 — Policy 与审批
+
+"生成付款建议之前，系统运行 8 项 Policy 检查：验收已通过、未重复结算、金额一致、收款方一致、链/代币一致、CAW boundary 可用、无拒绝风险。全部通过——Policy: ALLOWED。
+
+注意：系统需要人工确认才能继续，不会自动放款。"
+
+点击 **✅ 确认付款（仅限本地模拟）**。
+
+### 第 5 页 — Receipt 与审计
+
+"确认后执行结算。Receipt 显示的是本地模拟（local simulation）——tx hash 以 `0xdemo-` 开头，明确标注为非真实链上交易。
+
+下方展示的是 Phase 0 的真实证据：一笔在 Sepolia 测试网上的真实交易，tx hash `0xb684d1...`，block 11007701，可在 Etherscan 上核查。
+
+审计日志显示了覆盖完整生命周期的 15+ 条事件。"
 
 ---
 
-## Safety Boundary Summary (30 sec)
+## CAW 集成亮点（30 秒）
 
-| Claim | Evidence |
-|-------|----------|
-| AI is advisory, not arbiter | Disclaimer on every report and proposal |
-| Human confirmation required | `human_confirmed=True` gate before settlement intent |
-| No auto-payment | Settlement flow blocked without explicit confirmation |
-| Real CAW verified | Phase 0 tx on Sepolia, block 11007701 |
-| Demo is local simulation | Receipt labeled `[local simulation — not a real on-chain tx]` |
-| Full audit trail | 15+ immutable JSONL audit events per task |
+"Cobo Agentic Wallet 的集成在 Phase 0 完成了真实验证：
+- 在 CAW 平台创建了真实 Pact，通过手机 App 完成审批
+- 通过 CAW Policy 引擎执行了真实的 SETH 转账
+- 验证了超额转账被 Policy 拒绝（TRANSFER_LIMIT_EXCEEDED）
+- 链上追踪确认交易到 block 11007701
+
+这些真实 CAW 证据以只读 REPLAY 模式嵌入在 demo 中。演示本身不发起新的 CAW API 调用——所有结算均为 local simulation，明确标注。"
 
 ---
 
-## Closing (15 sec)
+## 安全边界总结（30 秒）
 
-"PactBounty shows that AI agents can handle structured quality assessment and policy-gated payment preparation at scale — with humans staying in control of the final authorization. The Cobo Agentic Wallet provides the policy enforcement layer that makes this trustworthy on-chain."
+| 声明 | 证据 |
+|------|------|
+| AI 是建议性的，非最终仲裁者 | 每份报告和付款建议都有免责声明 |
+| 必须人工确认 | `human_confirmed=True` 门控，缺失则不创建结算意图 |
+| 不自动放款 | 无显式确认则结算流程被阻断 |
+| 真实 CAW 已验证 | Phase 0 在 Sepolia 的真实 tx，block 11007701 |
+| Demo 是本地模拟 | Receipt 标注为 `[local simulation — not a real on-chain tx]` |
+| 完整审计链 | 每个任务 15+ 条不可变 JSONL 审计事件 |
+
+---
+
+## 结语（15 秒）
+
+"PactBounty 展示了 AI Agent 可以在规模化场景下处理结构化的质量验收和 Policy 门控的付款准备——同时保留人工最终授权。Cobo Agentic Wallet 提供了让这套机制在链上可信运行的 Policy 执行层。"

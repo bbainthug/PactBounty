@@ -57,6 +57,29 @@ src/pactbounty/
 └── replay.py           # Phase 0 evidence replay
 ```
 
+## 快速启动（中文）
+
+> 无需 CAW API Key，无需 OpenAI Key，完全离线可运行。
+
+```bash
+# 1. 安装依赖（必须用 -e，否则包无法导入）
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+
+# 2. 全量测试（期望：430 passed, 2 skipped）
+.venv/bin/python -m pytest tests/ -v
+
+# 3. CLI demo（期望：exit 0，打印 DEMO COMPLETE）
+.venv/bin/python scripts/demo.py
+
+# 4. Streamlit demo（浏览器打开 http://localhost:8501）
+.venv/bin/streamlit run app.py
+```
+
+详细步骤见 [`docs/judge-run-checklist.md`](docs/judge-run-checklist.md)。
+
+---
+
 ## Setup
 
 **Prerequisites:** Python 3.11+, macOS/Linux
