@@ -74,6 +74,9 @@ pip install -e ".[dev]"
 
 # 4. Streamlit demo（浏览器打开 http://localhost:8501）
 .venv/bin/streamlit run app.py
+
+# 5. 可选：Live LLM semantic smoke（需 OPENAI_API_KEY，无 key 自动 skip）
+.venv/bin/python scripts/llm_smoke.py
 ```
 
 详细步骤见 [`docs/judge-run-checklist.md`](docs/judge-run-checklist.md)。

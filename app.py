@@ -17,6 +17,8 @@ from pathlib import Path
 
 import streamlit as st
 
+import os
+
 ROOT = Path(__file__).parent  # project root — pactbounty installed via pip install -e .
 
 from pactbounty.acceptance.deterministic import AcceptanceConfig
@@ -136,6 +138,9 @@ st.sidebar.caption(
     "⚠️ 演示模式 — 所有结算均为**本地模拟**。\n"
     "无真实 CAW 写操作 · 不创建新 Pact · 不发起真实转账。"
 )
+
+_sem_mode = "Live LLM (gpt-4o-mini)" if os.environ.get("OPENAI_API_KEY", "").strip() else "Mock（离线）"
+st.sidebar.caption(f"🤖 语义验收模式：**{_sem_mode}**")
 
 if st.sidebar.button("🔄 重置演示", use_container_width=True):
     for k in list(st.session_state.keys()):

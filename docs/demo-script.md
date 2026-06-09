@@ -77,6 +77,19 @@ v2 通过了——865 字，6 条确定性规则全部通过，6 个语义维度
 
 ---
 
+## LLM 接入说明（15 秒，可选）
+
+"语义验收引擎支持两种模式：
+
+- **Mock 模式（默认）**：离线运行，无需 API key，适合评审复现
+- **Live LLM 模式（可选）**：有 OPENAI_API_KEY 时自动启用 gpt-4o-mini，Sidebar 显示'语义验收模式：Live LLM'
+
+可运行：`.venv/bin/python scripts/llm_smoke.py` 验证真实 LLM 接入。
+
+无论哪种模式，AI 验收结果始终是 advisory，不是最终仲裁者——系统不会因为 AI 判断而自动放款。"
+
+---
+
 ## 安全边界总结（30 秒）
 
 | 声明 | 证据 |

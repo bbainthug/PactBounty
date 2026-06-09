@@ -444,7 +444,28 @@ Import verified: `pactbounty` resolves via installed package, not sys.path hack.
 
 ### Test baseline: 430/430 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
 
-## Chinese Demo Localization ✅ COMPLETE
+## Optional Live LLM Semantic Verification ✅ COMPLETE
+
+### Changes Applied
+| File | Change |
+|------|--------|
+| `scripts/llm_smoke.py` | 新增：可选 live LLM smoke 脚本；无 key 时 skip + exit 0；有 key 时单维度验证 |
+| `app.py` | Sidebar 显示语义验收模式（Mock 离线 / Live LLM） |
+| `README.md` | 快速启动加第 5 步可选 LLM smoke 命令 |
+| `docs/judge-run-checklist.md` | 加入第 5 步（可选）Live LLM smoke，含无 key / 有 key 预期输出 |
+| `docs/demo-script.md` | 加入 LLM 接入说明段落（Mock/Live 两种模式，AI advisory 声明） |
+
+### Verification
+| Check | Result |
+|-------|--------|
+| 全量测试 | 430 passed, 2 skipped ✅ |
+| app.py syntax | OK ✅ |
+| llm_smoke.py syntax | OK ✅ |
+| 无 key 时 llm_smoke | SKIPPED (exit 0) ✅ |
+| 无 key 时 offline demo | 完全不受影响 ✅ |
+| API key 不打印明文 | key 脱敏为 sk-t...alue 格式 ✅ |
+
+### Test baseline: 430/430 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
 
 ### Changes Applied
 | File | Change |
