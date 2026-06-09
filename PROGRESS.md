@@ -483,3 +483,27 @@ Import verified: `pactbounty` resolves via installed package, not sys.path hack.
 - 安全边界说明完整保留（AI 非最终仲裁者、非 escrow、不自动放款）
 
 ### Test baseline: 430/430 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
+
+## Judge-Facing CAW Story Dashboard ✅ COMPLETE
+
+### Changes Applied
+| File | Change |
+|------|--------|
+| `app.py` | 全面重写展示层：流程时间轴、卡片式布局、CAW Pact 证据卡片、双轨 Receipt、三段 Policy |
+| `.streamlit/config.toml` | 浅色专业主题（base=light，primaryColor=#2563eb） |
+
+### Key UI Features
+- 全局流程时间轴（9 节点，绿/黄/红/蓝/紫颜色语义）
+- Page 1：第一屏主张 tagline + 任务摘要卡 + CAW Pact 授权证据卡（Phase 0 REPLAY 数据）
+- Page 2：v1/v2 对比卡片、版本历史、AI 反馈展开列表、diff 指标
+- Page 3：双层验收对比（v1 红/v2 绿）、diff 横幅、完整报告文本
+- Page 4：两层批准视觉区分、三段 Policy 分块、人工确认门控
+- Page 5：本地模拟 Receipt（紫色区）vs Phase 0 真实 CAW 证据（蓝色区）双轨展示
+
+### Safety Preserved
+- local simulated receipt 明确标注（紫色区域，⚠️ not a real on-chain tx）
+- Phase 0 真实证据独立展示（蓝色区域，明确标注 Phase 0 历史记录）
+- 无 Authorize Pact 按钮，Page 1 按钮为"载入 Phase 0 Pact 证据"
+- 每页 AI advisory disclaimer 保留
+
+### Test baseline: 430/430 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
