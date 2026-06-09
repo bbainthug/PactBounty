@@ -199,6 +199,19 @@ class TaskStore:
         path = self._task_dir(task_id) / "settlement_receipt.json"
         return SettlementReceipt.model_validate(_read_json(path))
 
+    # ── Settlement Intent (pre-confirmation persistence) ─────────────────────
+
+    def save_settlement_intent(self, task_id: str, intent_data: dict) -> None:
+        """Persist settlement intent before CAW call. Always overwrites (recovery path)."""
+        path = self._task_dir(task_id) / "settlement_intent.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        _write_json(path, intent_data, overwrite=True)
+
+    def load_settlement_intent(self, task_id: str) -> dict:
+        """Load persisted intent. Raises TaskNotFoundError if absent."""
+        path = self._task_dir(task_id) / "settlement_intent.json"
+        return _read_json(path)
+
     # ── Audit Events ----------------------------------------------------------
 
     def append_audit_event(self, event: AuditEvent) -> None:

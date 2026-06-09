@@ -5,6 +5,7 @@ Rules:
 - Once a receipt is CONFIRMED, further settlement is blocked.
 - PENDING can be updated (recovery path).
 - FAILED routes to manual handling with a reason.
+- POLICY_DENIED: captured denial saved, no auto-retry.
 - All records written to TaskStore (file-based, no CAW).
 - No real CAW calls. No Pact creation. No transfer.
 """
@@ -41,11 +42,13 @@ class SettlementIntent:
     chain_id: str
     recipient_address: str
     pact_id: str
-    status: str              # "pending" | "confirmed" | "failed" | "manual_review"
+    status: str              # "pending" | "confirmed" | "failed" | "manual_review" | "policy_denied"
     cobo_transaction_id: Optional[str] = None
     transaction_hash: Optional[str] = None
     explorer_url: Optional[str] = None
     failure_reason: Optional[str] = None
+    denial_code: Optional[str] = None
+    denial_reason: Optional[str] = None
     created_at: Optional[str] = None
     updated_at: Optional[str] = None
 
@@ -74,8 +77,8 @@ class SettlementIntent:
 class SettlementRegistry:
     """Manages settlement intents and enforces idempotency.
 
-    Backed by TaskStore for receipts and audit events.
-    Intents are kept in memory (this session) AND persisted as receipts once confirmed.
+    Backed by TaskStore for receipts, intents, and audit events.
+    Intents are kept in memory (this session) AND persisted to file before any CAW call.
     """
 
     def __init__(self, store: TaskStore) -> None:
@@ -95,10 +98,10 @@ class SettlementRegistry:
         recipient_address: str,
         pact_id: str,
     ) -> SettlementIntent:
-        """Create a new settlement intent.
+        """Create a new settlement intent and persist it immediately.
 
         Raises DuplicateSettlementError if one already exists for this task_id
-        (in-memory OR persisted as a receipt in the store).
+        (in-memory OR persisted as a receipt OR persisted intent in the store).
         """
         # Check in-memory first
         if task_id in self._intents:
@@ -119,6 +122,22 @@ class SettlementRegistry:
             if isinstance(e, DuplicateSettlementError):
                 raise
             pass  # TaskNotFoundError / missing receipt is expected — proceed
+
+        # Check persisted intent (cross-session recovery)
+        try:
+            saved = self._store.load_settlement_intent(task_id)
+            intent = SettlementIntent(**{k: v for k, v in saved.items()})
+            self._intents[task_id] = intent
+            raise DuplicateSettlementError(
+                f"A persisted settlement intent already exists for task '{task_id}' "
+                f"(request_id='{intent.request_id}', status='{intent.status}'). "
+                "Use recover_intent() to continue or inspect this intent."
+            )
+        except DuplicateSettlementError:
+            raise
+        except Exception:
+            pass  # no persisted intent — proceed
+
         now = datetime.now(timezone.utc).isoformat()
         intent = SettlementIntent(
             intent_id=intent_id,
@@ -134,12 +153,31 @@ class SettlementRegistry:
             updated_at=now,
         )
         self._intents[task_id] = intent
+        # Persist before any CAW call — enables recovery on restart
+        self._store.save_settlement_intent(task_id, intent.as_dict())
         self._append_audit(task_id, "settlement_intent_created", {
             "intent_id": intent_id,
             "request_id": request_id,
             "amount": amount,
         })
         return intent
+
+    # ── Recovery ────────────────────────────────────────────────────────────
+
+    def recover_intent(self, task_id: str) -> Optional[SettlementIntent]:
+        """Load persisted intent from disk (cross-session recovery).
+
+        Returns the intent if found, None if no intent was persisted.
+        """
+        if task_id in self._intents:
+            return self._intents[task_id]
+        try:
+            saved = self._store.load_settlement_intent(task_id)
+            intent = SettlementIntent(**{k: v for k, v in saved.items()})
+            self._intents[task_id] = intent
+            return intent
+        except Exception:
+            return None
 
     # ── Update ───────────────────────────────────────────────────────────────
 
@@ -163,7 +201,8 @@ class SettlementRegistry:
         intent.explorer_url = explorer_url
         intent.updated_at = datetime.now(timezone.utc).isoformat()
 
-        # Persist receipt
+        self._store.save_settlement_intent(task_id, intent.as_dict())
+
         receipt = intent.to_receipt()
         try:
             self._store.save_settlement_receipt(receipt)
@@ -186,6 +225,7 @@ class SettlementRegistry:
         intent.status = "failed"
         intent.failure_reason = reason
         intent.updated_at = datetime.now(timezone.utc).isoformat()
+        self._store.save_settlement_intent(task_id, intent.as_dict())
         self._append_audit(task_id, "settlement_failed", {"reason": reason})
         return intent
 
@@ -195,7 +235,28 @@ class SettlementRegistry:
         intent.status = "manual_review"
         intent.failure_reason = reason
         intent.updated_at = datetime.now(timezone.utc).isoformat()
+        self._store.save_settlement_intent(task_id, intent.as_dict())
         self._append_audit(task_id, "settlement_manual_review", {"reason": reason})
+        return intent
+
+    def mark_policy_denied(
+        self,
+        task_id: str,
+        denial_code: Optional[str],
+        denial_reason: Optional[str],
+    ) -> SettlementIntent:
+        """Record CAW policy denial. No auto-retry. Requires manual handling."""
+        intent = self._get(task_id)
+        intent.status = "policy_denied"
+        intent.denial_code = denial_code
+        intent.denial_reason = denial_reason
+        intent.updated_at = datetime.now(timezone.utc).isoformat()
+        self._store.save_settlement_intent(task_id, intent.as_dict())
+        self._append_audit(task_id, "settlement_policy_denied", {
+            "denial_code": denial_code,
+            "denial_reason": (denial_reason or "")[:200],
+            "no_auto_retry": True,
+        })
         return intent
 
     def recover_pending(self, task_id: str) -> SettlementIntent:

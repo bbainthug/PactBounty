@@ -507,3 +507,35 @@ Import verified: `pactbounty` resolves via installed package, not sys.path hack.
 - 每页 AI advisory disclaimer 保留
 
 ### Test baseline: 430/430 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
+
+## Live CAW Business-Flow Settlement ✅ COMPLETE
+
+### Architecture Changes
+| File | Change |
+|------|--------|
+| `src/pactbounty/store.py` | 新增 `save_settlement_intent` / `load_settlement_intent`（结算前持久化幂等键） |
+| `src/pactbounty/settlement.py` | 新增 `mark_policy_denied`、`recover_intent`；intent 在创建时持久化；新增 `denial_code/reason` 字段 |
+| `src/pactbounty/caw/live_adapter.py` | 新增：Live CAW transfer adapter（certifi SSL、pact-scoped key 仅内存、policy denial 捕获） |
+| `src/pactbounty/settlement_flow.py` | 新增 LIVE 路径（`enable_live_caw=True`）；STUB/REPLAY 路径不变 |
+| `scripts/live_caw_smoke.py` | 新增：业务闭环 live smoke 脚本（REPLAY boundary 取真实 pact_id） |
+| `phase0/results/business_flow_caw_settlement.json` | 新增：sanitized 业务闭环真实 CAW 结算证据 |
+
+### Live CAW Evidence
+- tx_hash: `0x94a3ab4cceba0740f93eb1fa3d3435352a96a4d147cfdbd91d135ef0caad8d1b`
+- cobo_tx_id: `51c4ee4b-51c5-4a5f-8ac3-25dd39ac05a1`
+- Explorer: https://sepolia.etherscan.io/tx/0x94a3ab4cceba0740f93eb1fa3d3435352a96a4d147cfdbd91d135ef0caad8d1b
+- pact_id: `94981efb-5ab7-47e3-970b-a9177da3f534`
+- amount: 0.001 SETH / Sepolia
+- polling_attempts: 2
+- no_api_key: true · no_pact_scoped_key: true
+
+### Safety Properties Verified
+- API key 不打印、不保存 ✅
+- pact-scoped key 仅在内存 async context 中使用，用后立即 `del` ✅
+- human_confirmed=True 前不调用真实 CAW transfer ✅
+- policy_denied → mark_policy_denied，无 auto-retry ✅
+- intent 在 CAW 调用前持久化（跨 session 恢复）✅
+- cross-session idempotency via persisted intent + receipt ✅
+- local simulation 默认路径完全不受影响 ✅
+
+### Test baseline: 430/430 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`

@@ -1,0 +1,28 @@
+{
+  "smoke_type": "business_flow_live_caw_settlement",
+  "task_id": "live-smoke-001",
+  "pact_id": "94981efb-5ab7-47e3-970b-a9177da3f534",
+  "chain_id": "SETH",
+  "token_id": "SETH",
+  "amount": "0.001",
+  "recipient_address": "0x95484b476b20909a4cd7f1dd0e6d18fc888d1cd5",
+  "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+  "final_status": "confirmed",
+  "receipt": {
+    "receipt_id": "rcpt-intent-live-live-smoke-001",
+    "task_id": "live-smoke-001",
+    "tx_hash": "0x94a3ab4cceba0740f93eb1fa3d3435352a96a4d147cfdbd91d135ef0caad8d1b",
+    "amount": "0.001",
+    "token_id": "SETH",
+    "chain_id": "SETH",
+    "receipt_status": "confirmed",
+    "explorer_url": "https://sepolia.etherscan.io/tx/0x94a3ab4cceba0740f93eb1fa3d3435352a96a4d147cfdbd91d135ef0caad8d1b",
+    "cobo_transaction_id": "51c4ee4b-51c5-4a5f-8ac3-25dd39ac05a1",
+    "polling_attempts": 2
+  },
+  "error": null,
+  "audit_event_count": 15,
+  "ran_at": "2026-06-09T13:52:23.469360+00:00",
+  "no_api_key": true,
+  "no_pact_scoped_key": true
+}
