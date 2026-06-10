@@ -262,6 +262,7 @@ def _run_live_settlement(
         LiveCAWError,
         LiveCAWPolicyDenied,
         execute_live_transfer,
+        query_live_transfer_status,
     )
 
     if not owner_api_key:
@@ -293,8 +294,21 @@ def _run_live_settlement(
             )
             result.final_status = existing.status
             return result
-        # status == "pending" — fall through to re-use idempotency_key
+        # status == "pending" → query-only, do NOT call transfer_tokens again
         idempotency_key = existing.request_id
+        result.intent = existing
+        try:
+            live_result = asyncio.run(query_live_transfer_status(
+                api_url=api_url,
+                owner_api_key=owner_api_key,
+                wallet_id=wallet_id,
+                idempotency_key=idempotency_key,
+            ))
+        except LiveCAWError as e:
+            result.error = str(e)
+            result.final_status = "failed"
+            return result
+        return _apply_live_result(live_result, existing, registry, store, proposal, result)
     else:
         # Create and persist intent BEFORE any CAW call
         try:
@@ -306,7 +320,7 @@ def _run_live_settlement(
                 token_id=proposal.token_id,
                 chain_id=proposal.chain_id,
                 recipient_address=proposal.registered_recipient,
-                pact_id=proposal.pact_id or boundary.pact.pact_id if boundary.pact else "",
+                pact_id=proposal.pact_id or (boundary.pact.pact_id if boundary.pact else ""),
             )
             result.intent = intent
         except DuplicateSettlementError as e:
@@ -314,7 +328,7 @@ def _run_live_settlement(
             result.final_status = "duplicate_blocked"
             return result
 
-    # Execute live transfer
+    # Execute live transfer (only reached when no existing intent)
     try:
         live_result = asyncio.run(execute_live_transfer(
             api_url=api_url,
@@ -351,15 +365,28 @@ def _run_live_settlement(
         ]
         return result
 
-    # Map live result to registry
+    intent = registry.get_intent(proposal.task_id) or result.intent
+    return _apply_live_result(live_result, intent, registry, store, proposal, result)
+
+
+def _apply_live_result(
+    live_result,
+    intent,
+    registry: SettlementRegistry,
+    store: TaskStore,
+    proposal,
+    result: FlowSettlementResult,
+) -> FlowSettlementResult:
+    """Map a LiveTransferResult onto the registry and FlowSettlementResult."""
     if live_result.status == "confirmed":
         explorer_url = live_result.explorer_url or f"https://sepolia.etherscan.io/tx/{live_result.transaction_hash}"
-        intent = registry.mark_confirmed(
-            proposal.task_id,
-            live_result.cobo_transaction_id or "",
-            live_result.transaction_hash or "",
-            explorer_url,
-        )
+        if intent.status != "confirmed":
+            intent = registry.mark_confirmed(
+                proposal.task_id,
+                live_result.cobo_transaction_id or "",
+                live_result.transaction_hash or "",
+                explorer_url,
+            )
         result.final_status = "confirmed"
         receipt = intent.to_receipt()
         result.receipt_summary = {
@@ -375,12 +402,11 @@ def _run_live_settlement(
             "polling_attempts": live_result.polling_attempts,
         }
     elif live_result.status == "pending":
-        # Timeout — leave as pending for manual recovery
-        intent = registry._get(proposal.task_id)
         result.final_status = "pending"
         result.error = live_result.failure_reason
     else:
-        intent = registry.mark_failed(proposal.task_id, live_result.failure_reason or "unknown")
+        if intent.status not in ("confirmed", "failed", "policy_denied"):
+            intent = registry.mark_failed(proposal.task_id, live_result.failure_reason or "unknown")
         result.final_status = "failed"
         result.error = live_result.failure_reason
 

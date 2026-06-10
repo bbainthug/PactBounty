@@ -1,13 +1,19 @@
 {
   "smoke_type": "business_flow_live_caw_settlement",
   "task_id": "live-smoke-001",
+  "idempotency_key": "pactbounty-biz-live-smoke-001",
+  "request_id": "pactbounty-biz-live-smoke-001",
   "pact_id": "94981efb-5ab7-47e3-970b-a9177da3f534",
   "chain_id": "SETH",
   "token_id": "SETH",
   "amount": "0.001",
   "recipient_address": "0x95484b476b20909a4cd7f1dd0e6d18fc888d1cd5",
   "wallet_id": "24050370-522e-497b-9ef1-8dc72ebf3349",
+  "cobo_transaction_id": "51c4ee4b-51c5-4a5f-8ac3-25dd39ac05a1",
+  "transaction_hash": "0x94a3ab4cceba0740f93eb1fa3d3435352a96a4d147cfdbd91d135ef0caad8d1b",
+  "explorer_url": "https://sepolia.etherscan.io/tx/0x94a3ab4cceba0740f93eb1fa3d3435352a96a4d147cfdbd91d135ef0caad8d1b",
   "final_status": "confirmed",
+  "is_query_only": false,
   "receipt": {
     "receipt_id": "rcpt-intent-live-live-smoke-001",
     "task_id": "live-smoke-001",
@@ -24,5 +30,18 @@
   "audit_event_count": 15,
   "ran_at": "2026-06-09T13:52:23.469360+00:00",
   "no_api_key": true,
-  "no_pact_scoped_key": true
+  "no_pact_scoped_key": true,
+  "note": "initial_transfer — real testnet transfer submitted",
+  "safety_properties": {
+    "requires_live_flag": true,
+    "requires_confirmation_phrase": true,
+    "default_skips_without_live_flag": true,
+    "human_confirmed_gate": true,
+    "policy_gate_before_transfer": true,
+    "idempotency_key_persisted_before_caw_call": true,
+    "pending_recovery_is_query_only": true,
+    "policy_denied_no_auto_retry": true,
+    "no_api_key_in_output": true,
+    "no_pact_scoped_key_in_output": true
+  }
 }

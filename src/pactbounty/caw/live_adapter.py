@@ -312,3 +312,84 @@ async def execute_live_transfer(
     result.status = "pending"
     result.failure_reason = f"Polling timeout after {_MAX_POLLS * _POLL_INTERVAL}s"
     return result
+
+
+# ---------------------------------------------------------------------------
+# Query-only path (recovery — no new transfer)
+# ---------------------------------------------------------------------------
+
+async def query_live_transfer_status(
+    *,
+    api_url: str,
+    owner_api_key: str,
+    wallet_id: str,
+    idempotency_key: str,
+) -> LiveTransferResult:
+    """Query status of a previously submitted transfer without submitting a new one.
+
+    Uses owner API key (read-only). No pact-scoped key needed.
+    Called when a persisted pending intent is found on restart.
+    """
+    try:
+        from cobo_agentic_wallet import WalletAPIClient  # type: ignore
+    except ImportError as e:
+        raise LiveCAWError(f"cobo_agentic_wallet SDK not available: {e}") from e
+
+    import ssl
+    try:
+        import certifi
+        _ssl_ctx = ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        _ssl_ctx = ssl.create_default_context()
+
+    def _make_client_q(key: str):
+        client = WalletAPIClient(base_url=api_url, api_key=key)
+        try:
+            client._api_client.rest_client._ssl_context = _ssl_ctx  # type: ignore
+        except Exception:
+            pass
+        return client
+
+    result = LiveTransferResult(
+        idempotency_key=idempotency_key,
+        pact_id="",
+        chain_id="",
+        token_id="",
+        amount="",
+        recipient_address="",
+        status="pending",
+        checked_at=datetime.now(timezone.utc).isoformat(),
+    )
+
+    async with _make_client_q(owner_api_key) as client:
+        for attempt in range(1, _MAX_POLLS + 1):
+            result.polling_attempts = attempt
+            result.checked_at = datetime.now(timezone.utc).isoformat()
+            try:
+                tx = await client.get_user_transaction_by_request_id(
+                    wallet_id, idempotency_key, ext=True
+                )
+            except Exception:
+                await asyncio.sleep(_POLL_INTERVAL)
+                continue
+
+            raw_status = tx.get("status")
+            tx_hash = tx.get("transaction_hash") or tx.get("tx_hash") or tx.get("hash")
+            cobo_tx_id = tx.get("cobo_transaction_id") or tx.get("id")
+
+            result.cobo_transaction_id = cobo_tx_id
+            if tx_hash:
+                result.transaction_hash = tx_hash
+                result.explorer_url = _EXPLORER_BASE + tx_hash
+
+            if tx_hash or _is_terminal(raw_status):
+                result.status = "confirmed" if (_is_success(raw_status) or tx_hash) else "failed"
+                if not _is_success(raw_status) and not tx_hash:
+                    result.failure_reason = f"terminal status={raw_status}"
+                return result
+
+            await asyncio.sleep(_POLL_INTERVAL)
+
+    result.status = "pending"
+    result.failure_reason = f"Polling timeout after {_MAX_POLLS * _POLL_INTERVAL}s"
+    return result

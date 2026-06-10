@@ -539,3 +539,42 @@ Import verified: `pactbounty` resolves via installed package, not sys.path hack.
 - local simulation 默认路径完全不受影响 ✅
 
 ### Test baseline: 430/430 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
+
+## Live CAW Settlement — Safety & Idempotency Hardening ✅ COMPLETE
+
+### Changes Applied
+| File | Change |
+|------|--------|
+| `scripts/live_caw_smoke.py` | 强制 `--live` 开关 + 确认短语（默认有 .env 也 skip）；持久化 data_dir；二次运行检测 query-only |
+| `src/pactbounty/caw/live_adapter.py` | 新增 `query_live_transfer_status()`（query-only 恢复路径） |
+| `src/pactbounty/settlement_flow.py` | pending 恢复路径改为 query-only（不再 fall through 到 execute_live_transfer）；提取 `_apply_live_result()` |
+| `tests/test_live_settlement.py` | 新增 6 个 live 路径单元测试（全离线 mock） |
+| `phase0/results/business_flow_caw_settlement.json` | 补齐 idempotency_key/request_id/cobo_transaction_id/status/safety_properties 字段结构 |
+
+### Test Results
+| Suite | Result |
+|-------|--------|
+| `tests/test_live_settlement.py` | 6/6 passed ✅ |
+| Full suite | 436 passed, 2 skipped ✅ |
+
+### Safety Verification (Unit Tests)
+| Property | Test |
+|----------|------|
+| human_confirmed=False → no live call | `test_live_blocks_when_not_confirmed` ✅ |
+| policy blocked → no live call | `test_live_blocked_by_policy_before_caw_call` ✅ |
+| pending intent → query-only | `test_pending_intent_uses_query_only` ✅ |
+| confirmed intent → duplicate_blocked | `test_confirmed_intent_is_duplicate_blocked` ✅ |
+| policy_denied → no auto-retry | `test_policy_denied_no_auto_retry` ✅ |
+| no duplicate submit | `test_no_duplicate_submit_on_second_call` ✅ |
+
+### Default Behavior
+```bash
+python scripts/live_caw_smoke.py
+# → SKIPPED — no real CAW transfer executed (even with .env key present)
+
+python scripts/live_caw_smoke.py --live
+# → requires typing confirmation phrase interactively
+# → if pending intent exists: query-only, no new transfer_tokens call
+```
+
+### Test baseline: 436/436 passed, 2 skipped — `.venv/bin/python -m pytest tests/ -v`
