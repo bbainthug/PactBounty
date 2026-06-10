@@ -87,7 +87,7 @@ pip install -e ".[dev]"   # -e 是必须的，否则 pactbounty 包无法导入
 
 ```bash
 .venv/bin/python -m pytest tests/ -v
-# 期望结果：430 passed, 2 skipped
+# 期望结果：437 passed, 2 skipped
 ```
 
 ### CLI demo（离线，无需任何 API key）
@@ -208,7 +208,7 @@ pip install -e ".[dev]"   # -e 是必须的，否则 pactbounty 包无法导入
 ```bash
 # 1. 全量测试
 .venv/bin/python -m pytest tests/ -v
-# 期望：430 passed, 2 skipped
+# 期望：437 passed, 2 skipped
 
 # 2. CLI demo
 .venv/bin/python scripts/demo.py

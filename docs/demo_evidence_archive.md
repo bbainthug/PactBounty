@@ -79,8 +79,8 @@ awaiting_human_approval → settlement_intent_created → settlement_confirmed
 ## Test Suite Evidence
 
 ```
-415 passed, 2 skipped
-  2 skipped = OpenAI integration tests (auto-skip when OPENAI_API_KEY absent)
+437 passed, 2 skipped（当前基线）
+  2 skipped = LLM integration tests (auto-skip when DEEPSEEK_API_KEY / OPENAI_API_KEY absent)
 ```
 
 Run: `.venv/bin/python -m pytest tests/ -v`
