@@ -593,30 +593,43 @@ elif page == PAGES[3]:
     c3.metric("验收", "✅ 已通过" if proposal.acceptance_passed else "❌ 未通过")
     c4.metric("Policy", "✅ ALLOWED" if proposal.policy_allowed else "❌ BLOCKED")
 
-    # Quality-adjusted settlement card
-    if proposal.quality_score:
+    # Milestone-based payout card
+    if proposal.payout_ratio and proposal.milestone_breakdown:
+        base_amt = st.session_state.accepted_task.amount
         _card(
-            _sec("🎯 质量挂钩放款建议（AI Advisory · Human Confirmed · CAW Bounded）") +
-            '<div style="display:flex;gap:24px;flex-wrap:wrap;margin:8px 0;">'
-            f'<div><div style="font-size:11px;color:#64748b;">AI Quality Score</div>'
-            f'<div style="font-size:22px;font-weight:700;color:#1d4ed8;">{proposal.quality_pct}</div>'
-            f'<div style="font-size:11px;color:#64748b;">det {proposal.det_score} · sem {proposal.sem_score}</div></div>'
+            _sec("🏁 透明里程碑放款建议（AI Advisory · Human Confirmed · CAW Bounded）") +
+            '<div style="font-size:12px;color:#64748b;margin-bottom:10px;">'
+            '金额由预先公开的里程碑规则计算，AI 只提供每项是否达标的验收建议，不直接决定金额。</div>'
+            '<table style="width:100%;border-collapse:collapse;font-size:13px;">'
+            '<tr style="border-bottom:1px solid #e2e8f0;">'
+            '<th style="text-align:left;padding:4px 8px;color:#64748b;">里程碑</th>'
+            '<th style="text-align:center;padding:4px 8px;color:#64748b;">权重</th>'
+            '<th style="text-align:center;padding:4px 8px;color:#64748b;">状态</th>'
+            '<th style="text-align:left;padding:4px 8px;color:#64748b;">说明</th></tr>' +
+            "".join(
+                f'<tr style="border-bottom:1px solid #f1f5f9;">'
+                f'<td style="padding:4px 8px;font-weight:500;">{m["label"]}</td>'
+                f'<td style="text-align:center;padding:4px 8px;">{float(m["weight"])*100:.0f}%</td>'
+                f'<td style="text-align:center;padding:4px 8px;">{"✅" if m["passed"] else "❌"}</td>'
+                f'<td style="padding:4px 8px;color:#64748b;font-size:12px;">{str(m.get("reason",""))[:80]}</td></tr>'
+                for m in proposal.milestone_breakdown
+            ) +
+            '</table>'
+            '<div style="display:flex;gap:24px;flex-wrap:wrap;margin:12px 0 4px;">'
             f'<div><div style="font-size:11px;color:#64748b;">Base Bounty</div>'
-            f'<div style="font-size:18px;font-weight:600;color:#64748b;">'
-            f'{st.session_state.accepted_task.amount} {proposal.token_id}</div></div>'
+            f'<div style="font-size:16px;font-weight:600;color:#64748b;">{base_amt} {proposal.token_id}</div></div>'
+            f'<div><div style="font-size:11px;color:#64748b;">Payout Ratio</div>'
+            f'<div style="font-size:22px;font-weight:700;color:#1d4ed8;">{proposal.payout_pct}</div></div>'
             f'<div><div style="font-size:11px;color:#64748b;">Suggested Payout</div>'
-            f'<div style="font-size:22px;font-weight:700;color:#16a34a;">'
-            f'{proposal.suggested_payout} {proposal.token_id}</div></div>'
+            f'<div style="font-size:22px;font-weight:700;color:#16a34a;">{proposal.suggested_payout} {proposal.token_id}</div></div>'
             f'<div><div style="font-size:11px;color:#64748b;">Holdback</div>'
-            f'<div style="font-size:18px;font-weight:600;color:#7c3aed;">'
-            f'{proposal.holdback} {proposal.token_id}</div></div>'
+            f'<div style="font-size:18px;font-weight:600;color:#7c3aed;">{proposal.holdback} {proposal.token_id}</div></div>'
             '</div>' +
-            _kv("CAW max_amount 边界", "0.001 SETH（Phase 0 Pact Policy 强制执行）") +
+            _kv("CAW max_amount 边界", f"0.001 SETH（Phase 0 Pact Policy 强制执行，AI 不能越界）") +
             _kv("Human Approval", "Required ✋ — 人工确认后才进入结算") +
-            "<div style='margin-top:10px;font-size:12px;color:#64748b;line-height:1.7;'>"
-            "⚠️ <b>AI 只生成建议，不做最终仲裁。</b>人工确认后才进入结算流程。<br>"
-            "CAW Pact Policy 仍限制最大可转金额（0.001 SETH），AI 不能越界。<br>"
-            "Holdback 为未支付部分，不代表退款，仅表示本次建议放款低于全额。</div>",
+            "<div style='margin-top:8px;font-size:12px;color:#64748b;line-height:1.7;'>"
+            "⚠️ <b>AI 只判断每项里程碑是否达标，不直接决定金额，不做最终仲裁。</b><br>"
+            "Holdback 为未支付部分，不代表退款。</div>",
             kind="b",
         )
 
@@ -735,12 +748,12 @@ elif page == PAGES[4]:
         '⚠️ Local simulation — not a real on-chain transaction</div>'
         + (
             _kv("Receipt ID", result.receipt_summary["receipt_id"]) +
-            _kv("实付金额（质量挂钩）", f"{result.receipt_summary['amount']} {result.receipt_summary['token_id']}") +
+            _kv("实付金额（里程碑放款）", f"{result.receipt_summary['amount']} {result.receipt_summary['token_id']}") +
             (
-                _kv("质量挂钩说明",
-                    f"质量分 {proposal.quality_pct}，base {st.session_state.accepted_task.amount} {proposal.token_id}，"
+                _kv("里程碑放款说明",
+                    f"放款比例 {proposal.payout_pct}，base {st.session_state.accepted_task.amount} {proposal.token_id}，"
                     f"holdback {proposal.holdback} {proposal.token_id}")
-                if proposal and proposal.quality_pct else ""
+                if proposal and proposal.payout_pct else ""
             ) +
             _kv("链", result.receipt_summary["chain_id"]) +
             _kv("状态", _badge("confirmed ✅","g")) +

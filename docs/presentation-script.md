@@ -81,13 +81,21 @@
 
 > "这一页是整个系统最重要的安全闸门，请重点看。"
 
-指向质量挂钩放款卡片（蓝色）：
+指向透明里程碑放款卡片（蓝色）：
 
-> "注意这张蓝色卡片——质量挂钩放款建议。AI 的验收结果不只是通过/不通过，还会计算一个质量分：确定性规则权重 40%，语义维度权重 60%。v2 样本的质量分是 92.80%，所以建议放款是 0.000928 SETH，而不是全额 0.001 SETH。剩余 0.000072 SETH 是 Holdback，是未支付部分——不是退款，只是本次建议不全额支付。
+> "注意这张蓝色卡片——透明里程碑放款建议。金额不是 AI 连续打分算出来的，而是由预先公开的 5 条里程碑规则决定：
 >
-> **PactBounty supports quality-adjusted settlement: AI acceptance score produces a suggested payout, human confirms, and CAW enforces the spending boundary.**
+> - 基础交付达标（字数、章节、引用等硬规则全通过）：60%
+> - 机制说明达标：10%
+> - 协议比较达标：10%
+> - 风险分析达标：10%
+> - 无事实冲突：10%
 >
-> 中文：AI 质量分生成放款建议（非全额），人工确认，CAW 限制最大可转金额。保留金额为未支付部分，不代表退款。"
+> AI 只判断每条里程碑是否达标，不直接计算金额；金额由公开规则决定。v2 样本全部通过，所以放款比例 100%，建议放款 0.001 SETH，Holdback 为 0（未支付部分，不代表退款）。如果某条未通过，对应权重不进入放款。
+>
+> **PactBounty uses transparent milestone-based payout: AI judges pass/fail per milestone, amount is computed from public rules, human confirms, and CAW enforces the spending boundary.**
+>
+> 中文：AI 只做每项达标判断，金额由公开里程碑规则计算，人工确认，CAW 限制最大可转金额。保留金额为未支付部分，不代表退款。"
 
 > "这里有**两层批准**，视觉上用不同颜色区分：
 >

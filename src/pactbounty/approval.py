@@ -21,7 +21,10 @@ from .acceptance.report import AcceptanceReport
 from .caw.boundary import CAWBoundarySummary
 from .models import BountyTask
 from .policy import PolicyResult, run_policy_checks
-from .quality import QualityScore, QualityScoreError, compute_quality_score
+from .quality import MilestonePayoutError, MilestonePayoutResult, compute_milestone_payout
+
+# Keep old import names for backwards compat
+QualityScoreError = MilestonePayoutError
 
 
 _DISCLAIMER = (
@@ -45,7 +48,7 @@ class PaymentProposal:
     proposal_id: str
     task_id: str
     task_title: str
-    amount: str                        # quality-adjusted suggested payout (≤ base task.amount)
+    amount: str                        # milestone-adjusted suggested payout (≤ base task.amount)
     token_id: str
     chain_id: str
     registered_recipient: str
@@ -58,13 +61,17 @@ class PaymentProposal:
     generated_at: str
     disclaimer: str = _DISCLAIMER
     human_confirmed: bool = False     # starts False — set by explicit confirm step
-    # Quality-adjusted settlement fields (all Optional for backwards compatibility)
-    quality_score: Optional[str] = None   # e.g. "0.928"
-    quality_pct: Optional[str] = None    # e.g. "92.80%"
-    suggested_payout: Optional[str] = None  # e.g. "0.000928"
-    holdback: Optional[str] = None       # e.g. "0.000072"
-    det_score: Optional[str] = None      # e.g. "1.000"
-    sem_score: Optional[str] = None      # e.g. "0.880"
+    # Milestone-based payout fields
+    payout_ratio: Optional[str] = None        # e.g. "1.0000" or "0.9000"
+    payout_pct: Optional[str] = None          # e.g. "100.00%" or "90.00%"
+    suggested_payout: Optional[str] = None    # e.g. "0.001000" or "0.000900"
+    holdback: Optional[str] = None            # e.g. "0.000000" or "0.000100"
+    milestone_breakdown: Optional[list] = None  # list of milestone dicts
+    # Legacy aliases (kept for backwards compat, map to milestone fields)
+    quality_score: Optional[str] = None   # same as payout_ratio
+    quality_pct: Optional[str] = None     # same as payout_pct
+    det_score: Optional[str] = None       # not used in milestone model
+    sem_score: Optional[str] = None       # not used in milestone model
 
     def as_text(self) -> str:
         lines = [
@@ -141,13 +148,14 @@ def generate_payment_proposal(
             f"Failed checks: {failed}"
         )
 
-    # Compute quality-adjusted payout
+    # Compute milestone-based payout
     try:
-        quality = compute_quality_score(acceptance_report)
-        suggested = quality.suggested_payout(task.amount)
-        holdback = quality.holdback(task.amount)
-    except QualityScoreError as e:
-        raise PaymentProposalError(f"Quality score error: {e}") from e
+        milestone_result = compute_milestone_payout(acceptance_report)
+        milestone_result.base_amount_used = task.amount
+        suggested = milestone_result.suggested_payout(task.amount)
+        holdback = milestone_result.holdback(task.amount)
+    except MilestonePayoutError as e:
+        raise PaymentProposalError(f"Milestone payout error: {e}") from e
 
     # Block if suggested payout is zero or negative
     from decimal import Decimal
@@ -186,7 +194,7 @@ def generate_payment_proposal(
         proposal_id=f"proposal-{task.task_id}-{now[:10]}",
         task_id=task.task_id,
         task_title=task.title,
-        amount=suggested,              # quality-adjusted suggested payout
+        amount=suggested,              # milestone-adjusted suggested payout
         token_id=task.token_id,
         chain_id=task.chain_id,
         registered_recipient=registered_recipient,
@@ -208,10 +216,11 @@ def generate_payment_proposal(
             if acceptance_report.deterministic else [],
         },
         generated_at=now,
-        quality_score=str(quality.raw_score),
-        quality_pct=quality.pct(),
+        payout_ratio=str(milestone_result.payout_ratio),
+        payout_pct=milestone_result.payout_pct(),
         suggested_payout=suggested,
         holdback=holdback,
-        det_score=str(quality.det_score),
-        sem_score=str(quality.sem_score),
+        milestone_breakdown=[m.__dict__ | {"weight": str(m.weight)} for m in milestone_result.milestones],
+        quality_score=str(milestone_result.payout_ratio),  # legacy alias
+        quality_pct=milestone_result.payout_pct(),         # legacy alias
     )
