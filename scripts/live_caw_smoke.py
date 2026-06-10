@@ -133,12 +133,57 @@ def main() -> int:
     except Exception:
         pass
 
+    # Evidence fallback: if no persisted intent but confirmed evidence file exists,
+    # reconstruct intent from evidence so subsequent runs are always duplicate_blocked.
+    # This prevents a new transfer_tokens call when evidence of a prior confirmed
+    # transfer already exists on disk. No network call is made here.
+    if existing_intent_data is None and EVIDENCE_FILE.exists():
+        try:
+            ev = json.loads(EVIDENCE_FILE.read_text(encoding="utf-8"))
+            if ev.get("final_status") == "confirmed" and ev.get("transaction_hash"):
+                from datetime import datetime, timezone as _tz
+                _now = datetime.now(_tz.utc).isoformat()
+                reconstructed = {
+                    "intent_id": f"intent-live-{task_id}",
+                    "task_id": task_id,
+                    "request_id": ev.get("idempotency_key") or ev.get("request_id") or f"pactbounty-biz-{task_id}",
+                    "amount": ev.get("amount", "0.001"),
+                    "token_id": ev.get("token_id", "SETH"),
+                    "chain_id": ev.get("chain_id", "SETH"),
+                    "recipient_address": ev.get("recipient_address", ""),
+                    "pact_id": ev.get("pact_id", ""),
+                    "status": "confirmed",
+                    "cobo_transaction_id": ev.get("cobo_transaction_id"),
+                    "transaction_hash": ev.get("transaction_hash"),
+                    "explorer_url": ev.get("explorer_url"),
+                    "failure_reason": None,
+                    "denial_code": None,
+                    "denial_reason": None,
+                    "created_at": ev.get("ran_at", _now),
+                    "updated_at": _now,
+                }
+                # Ensure task dir exists before saving intent
+                _task_dir = SMOKE_DATA_DIR / "tasks" / task_id
+                _task_dir.mkdir(parents=True, exist_ok=True)
+                store.save_settlement_intent(task_id, reconstructed)
+                existing_intent_data = reconstructed
+                print(f"\n  [EVIDENCE FALLBACK] Reconstructed confirmed intent from evidence file.")
+                print(f"    tx_hash    : {reconstructed['transaction_hash']}")
+                print(f"    request_id : {reconstructed['request_id']}")
+                print(f"    This run is DUPLICATE-BLOCKED — no new transfer will be submitted.")
+        except Exception as _e:
+            print(f"\n  [WARN] Evidence fallback failed: {_e}. Proceeding normally.")
+
     is_query_only = existing_intent_data is not None
     if is_query_only:
+        _status = existing_intent_data.get("status", "unknown")
         print(f"\n  [RECOVERY MODE] Found persisted intent:")
         print(f"    request_id : {existing_intent_data.get('request_id')}")
-        print(f"    status     : {existing_intent_data.get('status')}")
-        print(f"    This run is QUERY-ONLY — no new transfer_tokens call.")
+        print(f"    status     : {_status}")
+        if _status == "confirmed":
+            print(f"    This run is DUPLICATE-BLOCKED — no new transfer_tokens call.")
+        else:
+            print(f"    This run is QUERY-ONLY — no new transfer_tokens call.")
 
     # ── Step 1: Run business flow (offline) ───────────────────────────────────
     _print_sep("STEP 1: Business Flow (offline — v1 fail → v2 pass → proposal)")

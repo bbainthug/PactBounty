@@ -335,3 +335,69 @@ def test_no_duplicate_submit_on_second_call(tmp_path):
     mock_exec2.assert_not_called()
     mock_query2.assert_not_called()
     assert result2.final_status == "duplicate_blocked"
+
+
+# ---------------------------------------------------------------------------
+# 7. Evidence fallback — confirmed evidence file → duplicate_blocked
+# ---------------------------------------------------------------------------
+
+def test_evidence_fallback_blocks_new_transfer(tmp_path):
+    """If business_flow_caw_settlement.json shows confirmed, reconstructing intent
+    from it must result in duplicate_blocked on subsequent run — no new transfer."""
+    import json as _json
+    from pathlib import Path
+    from pactbounty.store import TaskStore
+
+    # Simulate what the evidence fallback does:
+    # write a confirmed settlement_intent.json from evidence data
+    task_id = "live-test-001"
+    data_dir = tmp_path / "smoke_data"
+    task_dir = data_dir / "tasks" / task_id
+    task_dir.mkdir(parents=True)
+
+    # Write base task.json
+    t = _task()
+    (task_dir / "task.json").write_text(
+        _json.dumps(t.model_dump(mode="json"), default=str)
+    )
+
+    # Write the reconstructed confirmed intent (as evidence fallback would)
+    store = TaskStore(data_dir=data_dir)
+    store.save_settlement_intent(task_id, {
+        "intent_id": f"intent-live-{task_id}",
+        "task_id": task_id,
+        "request_id": "pactbounty-biz-live-test-001",
+        "amount": "0.001",
+        "token_id": "SETH",
+        "chain_id": "SETH",
+        "recipient_address": "0xRecipient",
+        "pact_id": "94981efb-5ab7-47e3-970b-a9177da3f534",
+        "status": "confirmed",
+        "cobo_transaction_id": "cobo-evidence-id",
+        "transaction_hash": "0xevidence-hash",
+        "explorer_url": "https://sepolia.etherscan.io/tx/0xevidence-hash",
+        "failure_reason": None,
+        "denial_code": None,
+        "denial_reason": None,
+        "created_at": "2026-06-09T13:52:23+00:00",
+        "updated_at": "2026-06-09T13:52:23+00:00",
+    })
+
+    # Run settlement — confirmed intent should trigger duplicate_blocked
+    with patch(_EXEC) as mock_exec, \
+         patch(_QUERY) as mock_query:
+        result = run_settlement_flow(
+            proposal=_proposal(confirmed=True),
+            store=store,
+            mode=BoundaryMode.LIVE,
+            boundary=load_boundary(mode=BoundaryMode.STUB),
+            enable_live_caw=True,
+            live_api_url="https://example.com",
+            live_owner_api_key="test-key",
+            live_wallet_id="wallet-id",
+        )
+
+    mock_exec.assert_not_called()
+    mock_query.assert_not_called()
+    assert result.final_status == "duplicate_blocked"
+    assert "duplicate" in (result.error or "").lower() or "confirmed" in (result.error or "").lower()
