@@ -588,10 +588,37 @@ elif page == PAGES[3]:
 
     # Payment summary
     c1, c2, c3, c4 = st.columns(4)
-    c1.metric("金额", f"{proposal.amount} {proposal.token_id}")
+    c1.metric("建议放款", f"{proposal.suggested_payout or proposal.amount} {proposal.token_id}")
     c2.metric("链", proposal.chain_id)
     c3.metric("验收", "✅ 已通过" if proposal.acceptance_passed else "❌ 未通过")
     c4.metric("Policy", "✅ ALLOWED" if proposal.policy_allowed else "❌ BLOCKED")
+
+    # Quality-adjusted settlement card
+    if proposal.quality_score:
+        _card(
+            _sec("🎯 质量挂钩放款建议（AI Advisory · Human Confirmed · CAW Bounded）") +
+            '<div style="display:flex;gap:24px;flex-wrap:wrap;margin:8px 0;">'
+            f'<div><div style="font-size:11px;color:#64748b;">AI Quality Score</div>'
+            f'<div style="font-size:22px;font-weight:700;color:#1d4ed8;">{proposal.quality_pct}</div>'
+            f'<div style="font-size:11px;color:#64748b;">det {proposal.det_score} · sem {proposal.sem_score}</div></div>'
+            f'<div><div style="font-size:11px;color:#64748b;">Base Bounty</div>'
+            f'<div style="font-size:18px;font-weight:600;color:#64748b;">'
+            f'{st.session_state.accepted_task.amount} {proposal.token_id}</div></div>'
+            f'<div><div style="font-size:11px;color:#64748b;">Suggested Payout</div>'
+            f'<div style="font-size:22px;font-weight:700;color:#16a34a;">'
+            f'{proposal.suggested_payout} {proposal.token_id}</div></div>'
+            f'<div><div style="font-size:11px;color:#64748b;">Holdback</div>'
+            f'<div style="font-size:18px;font-weight:600;color:#7c3aed;">'
+            f'{proposal.holdback} {proposal.token_id}</div></div>'
+            '</div>' +
+            _kv("CAW max_amount 边界", "0.001 SETH（Phase 0 Pact Policy 强制执行）") +
+            _kv("Human Approval", "Required ✋ — 人工确认后才进入结算") +
+            "<div style='margin-top:10px;font-size:12px;color:#64748b;line-height:1.7;'>"
+            "⚠️ <b>AI 只生成建议，不做最终仲裁。</b>人工确认后才进入结算流程。<br>"
+            "CAW Pact Policy 仍限制最大可转金额（0.001 SETH），AI 不能越界。<br>"
+            "Holdback 为未支付部分，不代表退款，仅表示本次建议放款低于全额。</div>",
+            kind="b",
+        )
 
     # Three-section policy
     checks = {c["check_id"]: c for c in proposal.policy_summary}
@@ -708,7 +735,13 @@ elif page == PAGES[4]:
         '⚠️ Local simulation — not a real on-chain transaction</div>'
         + (
             _kv("Receipt ID", result.receipt_summary["receipt_id"]) +
-            _kv("金额", f"{result.receipt_summary['amount']} {result.receipt_summary['token_id']}") +
+            _kv("实付金额（质量挂钩）", f"{result.receipt_summary['amount']} {result.receipt_summary['token_id']}") +
+            (
+                _kv("质量挂钩说明",
+                    f"质量分 {proposal.quality_pct}，base {st.session_state.accepted_task.amount} {proposal.token_id}，"
+                    f"holdback {proposal.holdback} {proposal.token_id}")
+                if proposal and proposal.quality_pct else ""
+            ) +
             _kv("链", result.receipt_summary["chain_id"]) +
             _kv("状态", _badge("confirmed ✅","g")) +
             _kv("Tx Hash", result.receipt_summary["tx_hash"]) +

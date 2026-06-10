@@ -96,7 +96,8 @@ def _check_amount(task_amount: str, requested_amount: str) -> PolicyCheck:
     try:
         task_dec = Decimal(task_amount)
         req_dec = Decimal(requested_amount)
-        passed = task_dec == req_dec
+        # Allow quality-adjusted payout: requested must be > 0 and <= task base amount
+        passed = Decimal("0") < req_dec <= task_dec
     except InvalidOperation:
         return PolicyCheck(
             check_id="amount_consistent",
@@ -107,9 +108,12 @@ def _check_amount(task_amount: str, requested_amount: str) -> PolicyCheck:
         check_id="amount_consistent",
         passed=passed,
         reason=(
-            f"Amount '{requested_amount}' matches task record."
+            f"Amount '{requested_amount}' is within task base '{task_amount}'."
             if passed
-            else f"Amount mismatch: task='{task_amount}', requested='{requested_amount}'."
+            else (
+                f"Amount out of bounds: requested='{requested_amount}', "
+                f"base='{task_amount}'. Must be > 0 and <= base."
+            )
         ),
     )
 

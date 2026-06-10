@@ -21,6 +21,7 @@ from .acceptance.report import AcceptanceReport
 from .caw.boundary import CAWBoundarySummary
 from .models import BountyTask
 from .policy import PolicyResult, run_policy_checks
+from .quality import QualityScore, QualityScoreError, compute_quality_score
 
 
 _DISCLAIMER = (
@@ -44,7 +45,7 @@ class PaymentProposal:
     proposal_id: str
     task_id: str
     task_title: str
-    amount: str
+    amount: str                        # base bounty amount from task
     token_id: str
     chain_id: str
     registered_recipient: str
@@ -57,6 +58,13 @@ class PaymentProposal:
     generated_at: str
     disclaimer: str = _DISCLAIMER
     human_confirmed: bool = False     # starts False — set by explicit confirm step
+    # Quality-adjusted settlement fields (all Optional for backwards compatibility)
+    quality_score: Optional[str] = None   # e.g. "0.928"
+    quality_pct: Optional[str] = None    # e.g. "92.80%"
+    suggested_payout: Optional[str] = None  # e.g. "0.000928"
+    holdback: Optional[str] = None       # e.g. "0.000072"
+    det_score: Optional[str] = None      # e.g. "1.000"
+    sem_score: Optional[str] = None      # e.g. "0.880"
 
     def as_text(self) -> str:
         lines = [
@@ -133,12 +141,27 @@ def generate_payment_proposal(
             f"Failed checks: {failed}"
         )
 
-    # Run policy checks (human_confirmed=False at proposal stage — confirmed separately)
+    # Compute quality-adjusted payout
+    try:
+        quality = compute_quality_score(acceptance_report)
+        suggested = quality.suggested_payout(task.amount)
+        holdback = quality.holdback(task.amount)
+    except QualityScoreError as e:
+        raise PaymentProposalError(f"Quality score error: {e}") from e
+
+    # Block if suggested payout is zero or negative
+    from decimal import Decimal
+    if Decimal(suggested) <= Decimal("0"):
+        raise PaymentProposalError(
+            f"Suggested payout is zero or negative ({suggested}) — payment blocked."
+        )
+
+    # Run policy checks using suggested_payout as the requested amount
     policy = run_policy_checks(
         task=task,
         acceptance_passed=True,
-        human_confirmed=False,       # not confirmed yet — proposal is pre-confirmation
-        requested_amount=task.amount,
+        human_confirmed=False,
+        requested_amount=suggested,
         registered_recipient=registered_recipient,
         requested_recipient=registered_recipient,
         requested_chain=task.chain_id,
@@ -163,19 +186,18 @@ def generate_payment_proposal(
         proposal_id=f"proposal-{task.task_id}-{now[:10]}",
         task_id=task.task_id,
         task_title=task.title,
-        amount=task.amount,
+        amount=suggested,              # quality-adjusted suggested payout
         token_id=task.token_id,
         chain_id=task.chain_id,
         registered_recipient=registered_recipient,
         pact_id=pact_id,
         acceptance_submission_id=acceptance_report.submission_id,
         acceptance_passed=True,
-        # True = all non-human-confirmation checks pass; awaiting only human confirmation
         policy_allowed=True,
         policy_summary=[
             {"check_id": c.check_id, "passed": c.passed, "reason": c.reason}
             for c in policy.checks
-            if c.check_id != "human_confirmed"  # exclude the always-False pre-confirm check
+            if c.check_id != "human_confirmed"
         ],
         acceptance_evidence={
             "submission_id": acceptance_report.submission_id,
@@ -186,4 +208,10 @@ def generate_payment_proposal(
             if acceptance_report.deterministic else [],
         },
         generated_at=now,
+        quality_score=str(quality.raw_score),
+        quality_pct=quality.pct(),
+        suggested_payout=suggested,
+        holdback=holdback,
+        det_score=str(quality.det_score),
+        sem_score=str(quality.sem_score),
     )

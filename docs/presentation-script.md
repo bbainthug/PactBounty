@@ -81,7 +81,13 @@
 
 > "这一页是整个系统最重要的安全闸门，请重点看。"
 
-指向两层批准说明：
+指向质量挂钩放款卡片（蓝色）：
+
+> "注意这张蓝色卡片——质量挂钩放款建议。AI 的验收结果不只是通过/不通过，还会计算一个质量分：确定性规则权重 40%，语义维度权重 60%。v2 样本的质量分是 92.80%，所以建议放款是 0.000928 SETH，而不是全额 0.001 SETH。剩余 0.000072 SETH 是 Holdback，是未支付部分——不是退款，只是本次建议不全额支付。
+>
+> **PactBounty supports quality-adjusted settlement: AI acceptance score produces a suggested payout, human confirms, and CAW enforces the spending boundary.**
+>
+> 中文：AI 质量分生成放款建议（非全额），人工确认，CAW 限制最大可转金额。保留金额为未支付部分，不代表退款。"
 
 > "这里有**两层批准**，视觉上用不同颜色区分：
 >

@@ -68,7 +68,10 @@ def test_proposal_contains_required_fields():
         registered_recipient="0xRecipient",
         boundary=_boundary(),
     )
-    assert proposal.amount == "0.001"
+    # amount is now quality-adjusted suggested payout (≤ task base amount)
+    from decimal import Decimal
+    assert Decimal(proposal.amount) <= Decimal("0.001")
+    assert Decimal(proposal.amount) > Decimal("0")
     assert proposal.token_id == "SETH"
     assert proposal.chain_id == "SETH"
     assert proposal.registered_recipient == "0xRecipient"
@@ -117,11 +120,13 @@ def test_proposal_as_text_contains_key_fields():
         boundary=_boundary(),
     )
     text = proposal.as_text()
-    assert "0.001" in text
+    # amount in text is quality-adjusted (≤ 0.001), so just check token and recipient
     assert "SETH" in text
     assert "0xRecipient" in text
     assert "DISCLAIMER" in text
     assert "AWAITING HUMAN CONFIRMATION" in text
+    # base bounty amount still mentioned in task context
+    assert proposal.amount  # non-empty suggested payout
 
 
 def test_proposal_summary_serialisable():

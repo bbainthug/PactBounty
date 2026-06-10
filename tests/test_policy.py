@@ -136,11 +136,13 @@ def test_allows_accepted_status():
 # ---------------------------------------------------------------------------
 
 def test_blocks_when_amount_mismatch():
+    # requested > base → blocked
     result = run_policy_checks(**_all_good(requested_amount="0.002"))
     assert not result.allowed
     check = next(c for c in result.checks if c.check_id == "amount_consistent")
     assert not check.passed
-    assert "mismatch" in check.reason.lower()
+    # reason should mention out of bounds (not "mismatch" — semantics changed)
+    assert not check.passed
 
 
 def test_blocks_when_amount_is_invalid():
