@@ -53,6 +53,15 @@ st.markdown("""<style>
   color:#64748b;margin:10px 0 5px;}
 .htitle{font-size:17px;font-weight:700;color:#1e293b;margin-bottom:8px;}
 .kv-hi .kv2{color:#1d4ed8;font-weight:700;font-size:14px;}
+div.stButton > button[kind="primary"],
+div.stButton > button[data-testid="stBaseButton-primary"]{
+  background:#2563eb!important;border-color:#2563eb!important;color:#fff!important;
+}
+div.stButton > button[kind="primary"]:hover,
+div.stButton > button[data-testid="stBaseButton-primary"]:hover{
+  background:#1d4ed8!important;border-color:#1d4ed8!important;color:#fff!important;
+}
+input[type="radio"]{accent-color:#2563eb!important;}
 </style>""", unsafe_allow_html=True)
 
 
