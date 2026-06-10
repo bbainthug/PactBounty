@@ -45,7 +45,7 @@ class PaymentProposal:
     proposal_id: str
     task_id: str
     task_title: str
-    amount: str                        # base bounty amount from task
+    amount: str                        # quality-adjusted suggested payout (≤ base task.amount)
     token_id: str
     chain_id: str
     registered_recipient: str

@@ -41,7 +41,7 @@ def _sep(title: str = "") -> None:
 
 
 def _sem_pass() -> SemanticResult:
-    dims = [DimensionResult(d, True, 0.9, f"Semantic check {d} passed.") for d in DIMENSIONS]
+    dims = [DimensionResult(d, True, 0.88, f"Semantic check {d} passed.") for d in DIMENSIONS]
     return SemanticResult("demo", dims, True, "mock", "restaking_brief.md")
 
 
@@ -51,7 +51,7 @@ def _sem_fail() -> SemanticResult:
     dims = (
         [DimensionResult(d, False, 0.2, f"Semantic check {d} failed.", [f"evidence:{d}"])
          for d in failed]
-        + [DimensionResult(d, True, 0.9, f"Semantic check {d} passed.")
+        + [DimensionResult(d, True, 0.88, f"Semantic check {d} passed.")
            for d in DIMENSIONS if d not in failed]
     )
     return SemanticResult("demo", dims, False, "mock", "restaking_brief.md")
