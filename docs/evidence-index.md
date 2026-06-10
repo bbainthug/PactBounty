@@ -100,7 +100,7 @@ https://sepolia.etherscan.io/tx/0xb684d10629d78b413c7eeeb79f1661dd9ab6504c1567a0
 | `tests/test_approval.py` | Payment proposal generation | 13 |
 | `tests/test_settlement_flow.py` | Settlement flow + recovery | 13 |
 | `tests/test_smoke.py` | Streamlit/CLI launch smoke | 15 |
-| **Total** | | **430 passed, 2 skipped** |
+| **Total** | | **437 passed, 2 skipped** |
 
 ---
 
@@ -114,6 +114,8 @@ https://sepolia.etherscan.io/tx/0xb684d10629d78b413c7eeeb79f1661dd9ab6504c1567a0
 | `docs/demo-script.md` | 3-5 minute judge demo pitch |
 | `docs/judge-run-checklist.md` | Step-by-step judge verification guide |
 | `docs/evidence-index.md` | This file — central evidence index |
+| `phase0/results/llm_smoke_evidence.json` | DeepSeek live LLM smoke 脱敏证据（provider, model, dimension, passed, score, no_api_key） |
+| `phase0/results/business_flow_caw_settlement.json` | 业务闭环真实 CAW 结算证据（idempotency_key, tx_hash, cobo_tx_id, safety_properties） |
 | `docs/demo_evidence_archive.md` | Real Phase 0 vs local simulation comparison table |
 | `docs/project-plan.md` | Full phase task breakdown with acceptance criteria |
 | `PROJECT_SUMMARY.md` | Architecture snapshot and key identifiers |

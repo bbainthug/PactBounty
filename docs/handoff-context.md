@@ -35,15 +35,17 @@ AI 可以验收研究报告、生成可执行反馈、追踪版本改进、生�
 | Phase 4 — 端到端流程 | ✅ | `orchestrator.py`, `approval.py`, `settlement_flow.py`, `scripts/demo.py` |
 | Phase 5 — Streamlit Demo UI | ✅ | `app.py`, `tests/test_smoke.py` |
 
-**测试基线：430/430 passed, 2 skipped**（2 skipped = OpenAI 集成测试，无需 key）
+**测试基线：437/437 passed, 2 skipped**（2 skipped = LLM 集成测试，无需 key，支持 DeepSeek 或 OpenAI）
 
 **Commits（按时间倒序）：**
 
 | Hash | 内容 |
 |------|------|
-| `261e573` | docs: add handoff-context.md（本文档，当前 HEAD） |
+| `65483c9` | feat: DeepSeek LLM support（当前 HEAD） |
+| `edf82d5` | fix: evidence fallback in live_caw_smoke |
+| `758dd3c` | fix: harden live CAW safety |
+| `f1f8981` | feat: live CAW business-flow settlement |
 | `2045f6c` | fix: Phase 5 Streamlit launch smoke hardening（代码功能基线） |
-| `718d79f` | docs: Phase 5 Task 4 — final demo rehearsal and evidence archive |
 
 ---
 

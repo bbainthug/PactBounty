@@ -1,0 +1,12 @@
+{
+  "smoke_type": "live_llm_semantic_smoke",
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "api_base": "https://api.deepseek.com",
+  "dimension": "mechanism_explanation",
+  "passed": true,
+  "score": 0.95,
+  "reason": "The submission clearly explains restaking as reusing staked ETH/LSTs for AVS security, details additive slashing, and correctly notes that ETH remains on consensus layer. It goes beyond a one-sentence definition with concrete mechanics and protocol-specific examples.",
+  "ran_at": "2026-06-10T11:02:46.137008+00:00",
+  "no_api_key": true
+}
