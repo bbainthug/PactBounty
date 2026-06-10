@@ -97,7 +97,7 @@ class PaymentProposal:
         return "\n".join(lines)
 
     def summary(self) -> dict:
-        return {
+        d = {
             "proposal_id": self.proposal_id,
             "task_id": self.task_id,
             "task_title": self.task_title,
@@ -112,6 +112,14 @@ class PaymentProposal:
             "generated_at": self.generated_at,
             "disclaimer": self.disclaimer,
         }
+        if self.payout_ratio is not None:
+            d["payout_ratio"] = self.payout_ratio
+            d["payout_pct"] = self.payout_pct
+            d["suggested_payout"] = self.suggested_payout
+            d["holdback"] = self.holdback
+        if self.milestone_breakdown is not None:
+            d["milestone_breakdown"] = self.milestone_breakdown
+        return d
 
 
 # ---------------------------------------------------------------------------

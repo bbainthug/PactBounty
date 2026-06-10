@@ -187,7 +187,7 @@ def _run_demo_flow() -> None:
     import tempfile
     data_dir = Path(tempfile.mkdtemp(prefix="pactbounty_ui_"))
     store = TaskStore(data_dir=data_dir)
-    boundary = load_boundary(mode=BoundaryMode.STUB)
+    boundary = load_boundary(mode=BoundaryMode.REPLAY)
     NOW = datetime.now(timezone.utc)
     task = BountyTask(
         task_id="demo-task-001",
@@ -808,8 +808,8 @@ elif page == PAGES[4]:
     st.divider()
     c1, c2 = st.columns(2)
     c1.metric("Replay 一致性", "✅ 是" if result.replay_consistent else "❌ 否")
-    c2.metric("授权模式", "CAW_PACT（Phase 0 STUB 证据）")
-    st.caption("Replay 使用 Phase 0 证据文件，无真实 CAW 网络调用。")
+    c2.metric("授权模式", "CAW_PACT（Phase 0 REPLAY 证据）")
+    st.caption("业务流程使用 Phase 0 真实 Pact 证据（只读 REPLAY），本次结算为本地模拟，无真实 CAW 网络写操作。")
 
     st.divider()
     st.subheader("🔍 审计日志")

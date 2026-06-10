@@ -70,7 +70,7 @@ def main() -> None:
     import tempfile
     data_dir = Path(tempfile.mkdtemp(prefix="pactbounty_demo_"))
     store = TaskStore(data_dir=data_dir)
-    boundary = load_boundary(mode=BoundaryMode.STUB)
+    boundary = load_boundary(mode=BoundaryMode.REPLAY)
 
     task = BountyTask(
         task_id="demo-task-001",
