@@ -51,7 +51,8 @@ st.markdown("""<style>
 .bn{background:#f1f5f9;color:#64748b;padding:1px 7px;border-radius:4px;font-size:12px;font-weight:600;}
 .sec{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
   color:#64748b;margin:10px 0 5px;}
-.htitle{font-size:15px;font-weight:700;color:#1e293b;margin-bottom:8px;}
+.htitle{font-size:17px;font-weight:700;color:#1e293b;margin-bottom:8px;}
+.kv-hi .kv2{color:#1d4ed8;font-weight:700;font-size:14px;}
 </style>""", unsafe_allow_html=True)
 
 
@@ -220,7 +221,8 @@ st.sidebar.markdown(
 )
 try:
     from pactbounty.acceptance.semantic import SemanticConfig as _SC
-    _sem_mode = {"deepseek": f"Live LLM ({os.environ.get("DEEPSEEK_MODEL","deepseek-chat")})", "openai": "Live LLM (gpt-4o-mini)"}.get(_SC().provider(), "Mock（离线）")
+    _ds_model = os.environ.get('DEEPSEEK_MODEL', 'deepseek-chat')
+    _sem_mode = {"deepseek": f"Live LLM ({_ds_model})", "openai": "Live LLM (gpt-4o-mini)"}.get(_SC().provider(), "Mock（离线）")
 except Exception:
     _sem_mode = "Mock（离线）"
 st.sidebar.caption(f"🤖 语义模式：{_sem_mode}")
@@ -275,8 +277,8 @@ if page == PAGES[0]:
             _kv("approval_id", "76818b2b-497c-4afb-86b4-f6836c4a7dc0") +
             _kv("状态", pact_status_badge) +
             _kv("链 / 代币", "SETH / SETH") +
-            _kv("max_amount", "0.001 SETH（每笔上限）") +
-            _kv("tx_count", "1（单次授权）") +
+            '<div class="kv kv-hi"><span class="kk">max_amount</span><span class="kv2">0.001 SETH（每笔上限）</span></div>' +
+            '<div class="kv kv-hi"><span class="kk">tx_count</span><span class="kv2">1（单次授权）</span></div>' +
             _kv("来源", _badge("Phase 0 REPLAY 证据", "b")) +
             "<div style='margin-top:10px;font-size:12px;color:#64748b;'>"
             "⚠️ 此 Pact 为 Phase 0 历史证据。Demo 不创建新 Pact，不调用 CAW 写操作。</div>",
@@ -290,13 +292,13 @@ if page == PAGES[0]:
             st.success("✅ Phase 0 Pact 证据已载入（只读，无 CAW 写操作）")
 
         _card(
-            _sec("授权模式说明") +
-            _kv("当前模式", _badge("STUB / REPLAY", "b")) +
-            _kv("CAW 写操作", _badge("无", "g")) +
-            _kv("新 Pact 创建", _badge("无", "g")) +
-            _kv("真实 transfer", _badge("无", "g")) +
-            "<div style='margin-top:8px;font-size:12px;color:#1d4ed8;'>"
-            "Demo 完全离线可运行，无需 CAW API Key。</div>"
+            _sec("安全设计说明") +
+            _kv("当前演示模式", _badge("REPLAY（回放 Phase 0 真实证据）", "b")) +
+            _kv("安全设计", _badge("Demo 不触发任何链上写操作", "g")) +
+            _kv("真实证据来源", _badge("Phase 0 已完成 Sepolia 链上验证", "b")) +
+            "<div style='margin-top:8px;font-size:12px;color:#1d4ed8;line-height:1.6;'>"
+            "Demo 完全离线可复现，无需 CAW API Key。<br>"
+            "真实 CAW 链路和链上 tx hash 见 <b>Receipt 与审计</b> 页面。</div>"
         )
 
     st.divider()
