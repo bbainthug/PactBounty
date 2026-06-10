@@ -1,7 +1,7 @@
 # PactBounty — 评委运行清单
 
 > 按以下步骤从零验证 PactBounty。
-> 无需 CAW API Key。无需 OpenAI Key。完全离线可运行。
+> 无需 CAW API Key。无需 LLM Key。完全离线可运行。
 
 ---
 
@@ -34,10 +34,10 @@ pip install -e ".[dev]"
 
 **预期输出：**
 ```
-430 passed, 2 skipped
+437 passed, 2 skipped
 ```
 
-2 个 skipped 测试是 OpenAI 集成测试，需要 API Key 才能运行，不影响 demo。其余 430 个测试完全离线。
+2 个 skipped 测试是 LLM 集成测试，需要 `DEEPSEEK_API_KEY` 或 `OPENAI_API_KEY` 才能运行，不影响 demo。其余 437 个测试完全离线。
 
 **测试覆盖范围：**
 - Phase 0 证据文件完整性（7 个 JSON 文件）
@@ -108,7 +108,8 @@ No real CAW writes | No new Pact | No real transfer | No API key printed
 
 ## 第 5 步（可选）— Live LLM 语义验收 Smoke
 
-> 无 `OPENAI_API_KEY` 时自动 skip，不影响离线 demo。
+> 支持 DeepSeek 和 OpenAI。优先级：DEEPSEEK_API_KEY > OPENAI_API_KEY > 自动 skip。
+> 无任何 LLM key 时自动 skip，不影响离线 demo。
 
 ```bash
 .venv/bin/python scripts/llm_smoke.py
@@ -116,15 +117,17 @@ No real CAW writes | No new Pact | No real transfer | No API key printed
 
 **无 key 时预期输出：**
 ```
-OPENAI_API_KEY not set — skipping live LLM smoke.
-Demo runs fully offline without this key.
+No LLM API key found (DEEPSEEK_API_KEY or OPENAI_API_KEY).
+Demo runs fully offline without any key.
 [SKIPPED — expected, not a failure]
 ```
 
-**有 key 时预期输出：**
+**有 key 时预期输出（以 DeepSeek 为例）：**
 ```
-API key present: sk-t...alue
-Running single-dimension live LLM check on v2 pass sample...
+Provider    : deepseek
+Model       : deepseek-chat
+API base    : https://api.deepseek.com
+API key     : sk-t...alue
 Dimension   : mechanism_explanation
 Passed      : True
 Score       : 0.9xx
@@ -135,9 +138,9 @@ Note: AI acceptance is advisory, not final arbiter.
 退出码：0（无论 skipped 还是 passed）
 
 **重要说明：**
-- Semantic checker 支持 optional live LLM（gpt-4o-mini）和 Mock（离线）两种模式
+- Semantic checker 支持 DeepSeek / OpenAI live LLM 和 Mock（离线）三种模式
 - 无 key 时全部 demo 和测试仍完整运行（mock 模式）
-- 有 key 时 Streamlit sidebar 显示"语义验收模式：Live LLM (gpt-4o-mini)"
+- DeepSeek 优先：设置 `DEEPSEEK_API_KEY` 即可，无需额外配置
 - AI 验收结果始终是 advisory，不是最终仲裁者
 
 ---

@@ -59,14 +59,14 @@ src/pactbounty/
 
 ## 快速启动（中文）
 
-> 无需 CAW API Key，无需 OpenAI Key，完全离线可运行。
+> 无需 CAW API Key，无需 LLM Key，完全离线可运行。
 
 ```bash
 # 1. 安装依赖（必须用 -e，否则包无法导入）
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 
-# 2. 全量测试（期望：430 passed, 2 skipped）
+# 2. 全量测试（期望：437 passed, 2 skipped）
 .venv/bin/python -m pytest tests/ -v
 
 # 3. CLI demo（期望：exit 0，打印 DEMO COMPLETE）
@@ -75,7 +75,8 @@ pip install -e ".[dev]"
 # 4. Streamlit demo（浏览器打开 http://localhost:8501）
 .venv/bin/streamlit run app.py
 
-# 5. 可选：Live LLM semantic smoke（需 OPENAI_API_KEY，无 key 自动 skip）
+# 5. 可选：Live LLM semantic smoke（支持 DeepSeek 或 OpenAI，无 key 自动 skip）
+#    DeepSeek 优先：设置 DEEPSEEK_API_KEY；备选：设置 OPENAI_API_KEY
 .venv/bin/python scripts/llm_smoke.py
 ```
 
@@ -136,8 +137,8 @@ All tests are offline — no CAW API calls, no transfers, no Pact operations:
 .venv/bin/python -m pytest tests/ -v
 ```
 
-Current baseline: **415 passed, 2 skipped** (2 skipped = OpenAI integration tests,
-auto-skipped when `OPENAI_API_KEY` is absent).
+Current baseline: **437 passed, 2 skipped** (2 skipped = LLM integration tests,
+auto-skipped when neither `DEEPSEEK_API_KEY` nor `OPENAI_API_KEY` is set).
 
 ## Phase 0 Evidence
 

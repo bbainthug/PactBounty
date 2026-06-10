@@ -51,15 +51,33 @@ PASSING_SCORE = 0.6  # minimum score per dimension to pass
 
 @dataclass
 class SemanticConfig:
-    api_key: str = field(default_factory=lambda: os.environ.get("OPENAI_API_KEY", ""))
-    model: str = "gpt-4o-mini"
-    api_base: str = "https://api.openai.com/v1"
+    api_key: str = field(default_factory=lambda: (
+        os.environ.get("DEEPSEEK_API_KEY", "")
+        or os.environ.get("OPENAI_API_KEY", "")
+    ))
+    model: str = field(default_factory=lambda: (
+        "deepseek-chat" if os.environ.get("DEEPSEEK_API_KEY", "").strip()
+        else "gpt-4o-mini"
+    ))
+    api_base: str = field(default_factory=lambda: (
+        os.environ.get("DEEPSEEK_API_BASE", "https://api.deepseek.com").rstrip("/")
+        if os.environ.get("DEEPSEEK_API_KEY", "").strip()
+        else "https://api.openai.com/v1"
+    ))
     reference_brief_path: Path = field(default_factory=lambda: REFERENCE_BRIEF_PATH)
     max_tokens: int = 1200
     temperature: float = 0.0
 
     def has_api_key(self) -> bool:
         return bool(self.api_key.strip())
+
+    def provider(self) -> str:
+        """Return 'deepseek' or 'openai' based on which key is active."""
+        if os.environ.get("DEEPSEEK_API_KEY", "").strip():
+            return "deepseek"
+        if os.environ.get("OPENAI_API_KEY", "").strip():
+            return "openai"
+        return "none"
 
 
 # ---------------------------------------------------------------------------

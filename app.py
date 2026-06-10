@@ -218,7 +218,11 @@ st.sidebar.markdown(
     "无真实 CAW 写操作<br>不创建新 Pact<br>不发起真实转账</div>",
     unsafe_allow_html=True,
 )
-_sem_mode = "Live LLM" if os.environ.get("OPENAI_API_KEY","").strip() else "Mock（离线）"
+try:
+    from pactbounty.acceptance.semantic import SemanticConfig as _SC
+    _sem_mode = {"deepseek": f"Live LLM ({os.environ.get("DEEPSEEK_MODEL","deepseek-chat")})", "openai": "Live LLM (gpt-4o-mini)"}.get(_SC().provider(), "Mock（离线）")
+except Exception:
+    _sem_mode = "Mock（离线）"
 st.sidebar.caption(f"🤖 语义模式：{_sem_mode}")
 st.sidebar.caption("💡 AI 验收 advisory，非最终仲裁")
 if st.sidebar.button("🔄 重置演示", use_container_width=True):
