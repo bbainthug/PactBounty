@@ -138,7 +138,7 @@ Note: AI acceptance is advisory, not final arbiter.
 退出码：0（无论 skipped 还是 passed）
 
 **重要说明：**
-- Semantic checker 支持 DeepSeek / OpenAI live LLM 和 Mock（离线）三种模式
+- Semantic checker 支持 DeepSeek / OpenAI live LLM 和离线演示样本三种模式
 - 无 key 时全部 demo 和测试仍完整运行（mock 模式）
 - DeepSeek 优先：设置 `DEEPSEEK_API_KEY` 即可，无需额外配置
 - AI 验收结果始终是 advisory，不是最终仲裁者

@@ -3,16 +3,24 @@
 > 适用于：评委现场演示 / 录屏讲解
 > 预计时长：5–7 分钟
 > 场景：打开 http://localhost:8501，Streamlit 已启动
+> 赛道：Cobo Track — Agentic Economy × Cobo Agentic Wallet
+
+**核心话术（录屏前背熟）：**
+1. 普通钱包只能转账，CAW 可以给 Agent 设置资金权限边界。
+2. AI 不直接打钱，只判断交付是否满足公开里程碑。
+3. 人工不确认，系统不会发起结算。
+4. CAW Pact 限制 0.001 SETH 和 tx_count=1，超额会被拒绝。
+5. 项目提供真实 Sepolia tx hash 和 policy denial 证据，证明不是纯流程设计。
 
 ---
 
 ## 一、开场白（20 秒）
 
-> "我来介绍 PactBounty。
+> "我来介绍 PactBounty，一个 Agentic Work Agreement 原型，对应 Cobo Track 的 Trustless Agent Work Agreements 方向。
 >
-> 链上悬赏的核心问题：接单方提交了研究报告，谁来判断够不够好？谁来决定付多少？
+> 链上悬赏的核心问题：谁来验收交付物？谁来决定付多少？怎么保证 Agent 不会越权放款？
 >
-> PactBounty 的设计是：AI 做验收、判断每项里程碑是否达标；人工做最终确认；Cobo Agentic Wallet 提供 Pact Policy 约束，限制 Agent 的最大转账额和操作次数。在 PactBounty 的业务流程里，AI、人工确认、CAW Policy 三者缺一不可，任何一个环节都不能单独完成放款。"
+> **普通钱包只能被动转账。CAW 可以给 Agent 设置资金权限边界——Pact 限制最大金额和操作次数，超额会被拒绝。** PactBounty 把这套能力用在了悬赏工作流里：AI 验收、人工确认、CAW Pact 约束资金边界，三者缺一不可。"
 
 ---
 
@@ -22,7 +30,7 @@
 
 > "右边这张是核心安全证明——Phase 0 中我们在 Cobo Agentic Wallet 平台上创建的真实 Pact，pact_id 是 94981efb-...，已经通过手机 App 审批，状态 active。
 >
-> 注意两个加粗字段：max_amount 0.001 SETH，tx_count 1。这是 CAW Pact Policy 强制执行的上限，不是我们业务代码里的软限制。Agent 超额转账会被 CAW 拒绝，我们在 Phase 0 验证过。
+> 注意两个加粗字段：**max_amount 0.001 SETH，tx_count 1**。这是 CAW Pact Policy 强制执行的上限，不是我们业务代码里的软限制。Agent 超额转账会被 CAW 拒绝，我们在 Phase 0 测试了超额转账，返回 TRANSFER_LIMIT_EXCEEDED，没有链上交易产生——这个证据也在最后一页展示。
 >
 > 当前演示模式：REPLAY——只读取 Phase 0 证据，不创建新 Pact，不真实转账。"
 

@@ -1,6 +1,6 @@
 """PactBounty Streamlit Demo UI — Judge-Facing CAW Story Dashboard.
 
-Core narrative: AI 验收交付物，人工确认放款，CAW 提供链上 Policy 证据。
+Core narrative: AI 验收交付物，人工确认放款，CAW Pact 约束资金边界。
 No real CAW writes. No new Pact. No real transfer. No API key printed.
 """
 
@@ -212,7 +212,7 @@ def _run_demo_flow() -> None:
 
 # ── Sidebar ────────────────────────────────────────────────────────────────────
 st.sidebar.markdown("## 🔐 PactBounty")
-st.sidebar.caption("AI 辅助悬赏结算演示 — Cobo Agentic Wallet 赛道")
+st.sidebar.caption("AI Agent 悬赏工作协议原型 — Cobo Agentic Wallet 赛道")
 PAGES = [
     "1️⃣  创建任务 / Pact 证据",
     "2️⃣  提交交付物",
@@ -231,9 +231,9 @@ st.sidebar.markdown(
 try:
     from pactbounty.acceptance.semantic import SemanticConfig as _SC
     _ds_model = os.environ.get('DEEPSEEK_MODEL', 'deepseek-chat')
-    _sem_mode = {"deepseek": f"Live LLM ({_ds_model})", "openai": "Live LLM (gpt-4o-mini)"}.get(_SC().provider(), "Mock（离线）")
+    _sem_mode = {"deepseek": f"Live LLM ({_ds_model})", "openai": "Live LLM (gpt-4o-mini)"}.get(_SC().provider(), "离线演示样本")
 except Exception:
-    _sem_mode = "Mock（离线）"
+    _sem_mode = "离线演示样本"
 st.sidebar.caption(f"🤖 语义模式：{_sem_mode}")
 st.sidebar.caption("💡 AI 验收 advisory，非最终仲裁")
 if st.sidebar.button("🔄 重置演示", use_container_width=True):
@@ -248,7 +248,7 @@ if st.sidebar.button("🔄 重置演示", use_container_width=True):
 if page == PAGES[0]:
     render_timeline(_cur_stage())
     st.markdown(
-        '<div class="tagline">🎯 AI 验收交付物，人工确认放款，CAW 提供链上 Policy 证据。</div>',
+        '<div class="tagline">🎯 AI 验收交付物，人工确认放款，CAW Pact 约束资金边界。</div>',
         unsafe_allow_html=True,
     )
     st.title("创建任务 / Pact 授权证据")
