@@ -12,7 +12,7 @@
 >
 > 链上悬赏的核心问题：接单方提交了研究报告，谁来判断够不够好？谁来决定付多少？
 >
-> PactBounty 的设计是：AI 做验收、判断每项里程碑是否达标；人工做最终确认；Cobo Agentic Wallet 提供链上 Policy，限制 Agent 的最大转账额和操作次数。在 PactBounty 的业务流程里，AI、人工确认、CAW Policy 三者缺一不可，任何一个环节都不能单独完成放款。"
+> PactBounty 的设计是：AI 做验收、判断每项里程碑是否达标；人工做最终确认；Cobo Agentic Wallet 提供 Pact Policy 约束，限制 Agent 的最大转账额和操作次数。在 PactBounty 的业务流程里，AI、人工确认、CAW Policy 三者缺一不可，任何一个环节都不能单独完成放款。"
 
 ---
 
@@ -102,7 +102,7 @@
 >
 > AI——判断每条里程碑是否达标，给出放款建议，是工具，不是仲裁者。
 > 人工——最终确认，没有点击不放款。
-> CAW——链上 Policy 执行，限制最大金额和操作次数，AI 不能越界。
+> CAW——执行 Pact Policy 约束，限制最大金额和操作次数，AI 不能越界。
 >
 > PactBounty 不是 escrow，不持有资金，不自动打款。它是一个规则透明、可审计、人机协作的悬赏结算工作流。"
 
@@ -111,7 +111,7 @@
 ## 附：评委常见问题
 
 **Q: LLM 为什么用 Mock？**
-A: 支持接真实 API，已验证 DeepSeek（score=0.95）和 OpenAI。Demo 默认 Mock 是为了让评委无需任何 Key 就能复现，不依赖外部服务可用性。
+A: 已真实验证 DeepSeek（score=0.95）；OpenAI 作为兼容路径支持，无 key 时自动 skip。Demo 默认 Mock 是为了让评委无需任何 Key 就能复现，不依赖外部服务可用性。
 
 **Q: 为什么演示不真实上链？**
 A: Phase 0 已经真实跑通，tx hash 在第五页蓝色区域有展示，Etherscan 可查。Demo 用本地模拟是为了不消耗测试网 Gas，保证任何时候都能稳定复现。
